@@ -1,0 +1,19 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# SQLite WAL/SHM runtime temp files (keep main data/bepviet.sqlite)
+*.sqlite-wal
+*.sqlite-shm
+
+# Thesis Word documents, handoff exports & archives
+*.docx
+*.zip
+HO_SO_DU_AN_CHO_CHATGPT.md
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

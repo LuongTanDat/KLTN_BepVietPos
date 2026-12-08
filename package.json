@@ -1,0 +1,31 @@
+{
+  "name": "bep-viet-pos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "description": "Hệ thống Website & POS Quản lý Quán ăn Thương hiệu Bếp Việt",
+  "scripts": {
+    "seed": "node server/seed.mjs",
+    "server": "node server/index.mjs",
+    "client": "vite",
+    "dev": "concurrently -k \"node server/index.mjs\" \"vite\"",
+    "build": "vite build",
+    "start": "node server/index.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.1.7",
+    "vite": "^6.3.5"
+  }
+}

@@ -1,6 +1,9 @@
-# Thương hiệu Bếp Việt – Hệ thống Website & Quản lý Quán ăn (Bếp Việt POS)
+# Xây dựng Website Quản lý Quán ăn – Thương hiệu Bếp Việt (Bếp Việt POS)
 
-Hệ thống Website đặt món trực tuyến & Quản lý vận hành quán ăn **Full-Stack** dành cho **Thương hiệu Bếp Việt** (*Ẩm thực Việt – Trọn vị nhà*). Hệ thống đồng bộ 100% hai chiều giữa cơ sở dữ liệu SQLite (`data/bepviet.sqlite`) và bộ dữ liệu Excel **54 sheet** (`data/Bep_Viet_POS_Du_Lieu.xlsx`), hỗ trợ đầy đủ **7 phân hệ người dùng**, **30 món ăn kèm ảnh thực tế**, **20 bàn ăn**, **21 nhân sự** và **89 nguyên liệu kho**.
+> **Khóa luận Tốt nghiệp** – Khoa Công nghệ Thông tin – Trường Đại học Nguyễn Tất Thành  
+> **Đề tài:** Xây dựng website quản lý quán ăn • **Sinh viên:** Lương Tấn Đạt (`2311554085`) • **GVHD:** ThS. Vương Xuân Chí
+
+Hệ thống Website đặt món trực tuyến & Quản lý vận hành quán ăn **Full-Stack** dành cho **Thương hiệu Bếp Việt** (*Ẩm thực Việt – Trọn vị nhà*). Hệ thống đồng bộ 100% hai chiều giữa cơ sở dữ liệu SQLite (`data/bepviet.sqlite`, 41 bảng) và bộ dữ liệu Excel **54 sheet** (`data/Bep_Viet_POS_Du_Lieu.xlsx`), phục vụ đồng bộ **7 phân hệ người dùng**, **30 món ăn kèm ảnh thực tế**, **20 bàn ăn**, **21 nhân sự** và **89 nguyên liệu kho**.
 
 ---
 
@@ -29,8 +32,8 @@ Mật khẩu mặc định của tất cả tài khoản demo là **`123`** (có
 | STT | Nhóm người dùng | Tên đăng nhập | Mật khẩu | Hồ sơ ca tiêu biểu |
 | :-: | :--- | :---: | :---: | :--- |
 | 1 | **Chủ quán** | `admin` | `123` | Lê Minh Khang (`NV001`) |
-| 2 | **Quản lý** | `Quanly` | `123` | Trần Thu Hà (`NV002`), Phạm Quốc Bảo (`NV008`) |
-| 3 | **Nhân viên** | `Nhanvien` | `123` | 6 Nhân viên phục vụ (`NV003`..`NV007`, `NV009`) |
+| 2 | **Quản lý** | `Quanly` | `123` | Trần Thu Hà (`NV002`), Nguyễn Hữu Tín (`QL002`) |
+| 3 | **Nhân viên** | `Nhanvien` | `123` | 6 Nhân viên phục vụ (`NV003`..`NV008`) |
 | 4 | **Đầu bếp** | `Daubep` | `123` | 2 Bếp chính (`BP001`–`BP002`) & 4 Bếp phụ (`BA001`–`BA004`) |
 | 5 | **Thu ngân** | `Thungan` | `123` | 2 Thu ngân (`TN001`–`TN002`) |
 | 6 | **Bảo vệ & Tạp vụ** | `Baovetapvu` | `123` | 2 Bảo vệ (`BV001`–`BV002`) & 2 Tạp vụ (`TV001`–`TV002`) |
@@ -116,32 +119,52 @@ Mật khẩu mặc định của tất cả tài khoản demo là **`123`** (có
 
 ---
 
-## 5. Cấu trúc thư mục dự án
+## 5. Cấu trúc thư mục & Phân tầng logic mã nguồn
+
+Hệ thống được tổ chức chuẩn theo **kiến trúc 3 tầng** gồm **21 tệp mã nguồn** (`25.367` dòng code — xem phân tích chi tiết từng tệp tại [docs/CAU_TRUC_MA_NGUON.md](docs/CAU_TRUC_MA_NGUON.md)):
 
 ```text
-Website_BepViet_POS_Atigravity/
-├── data/
-│   ├── bepviet.sqlite               # Cơ sở dữ liệu SQLite chính
-│   ├── Bep_Viet_POS_Du_Lieu.xlsx    # Bộ dữ liệu Excel 54 sheet đồng bộ
-│   └── Danh_sach_mon_an.xlsx        # Danh mục 30 món ăn gốc
-├── public/
-│   ├── favicon.svg                  # Biểu tượng tab trình duyệt
-│   └── images/                      # Hình ảnh thực tế 30 món ăn & banner
-├── server/
-│   ├── index.mjs                    # Express 5 REST API & Static Server (cổng 3001)
-│   ├── db.mjs                       # Khởi tạo schema SQLite (node:sqlite)
-│   ├── seed.mjs                     # Nạp dữ liệu chuẩn từ Excel vào SQLite
-│   └── xlsxReader.mjs               # Trình đọc file .xlsx không cần thư viện ngoài
-├── src/
-│   ├── App.jsx                      # Điều phối phiên đăng nhập & 7 phân hệ
-│   ├── main.jsx & index.css         # Điểm khởi đầu React & Tailwind CSS v4
-│   ├── lib/                         # API client, định dạng tiền/ngày, đa ngôn ngữ i18n
-│   ├── components/                  # SharedUI, ShiftDutyWorkspace, AttendanceBoard, WeeklyShiftCalendar, FeedbackWorkspace
-│   └── portals/                     # 7 phân hệ: Owner, Manager, Staff, Kitchen, Cashier, Support, Customer
-├── dist/                            # Bản build production do Vite tạo ra
-├── index.html
-├── package.json
-└── README.md
+KLTN_BepVietPos/
+├── src/                                  # TẦNG 1: Frontend SPA (React 19 + Vite 6 + Tailwind v4 — 17 tệp)
+│   ├── main.jsx                          # Điểm khởi chạy React DOM
+│   ├── App.jsx                           # Điều phối phiên đăng nhập & chuyển đổi 7 phân hệ
+│   ├── index.css                         # Thiết kế thương hiệu, animation & @media print hóa đơn
+│   ├── lib/                              # Thư viện tiện ích dùng chung
+│   │   ├── api.js                        # HTTP client (GET/POST/PATCH/DELETE) & định dạng tiền/ngày
+│   │   └── i18n.js                       # Từ điển song ngữ Tiếng Việt / Tiếng Anh
+│   ├── components/                       # 5 thành phần giao diện tái sử dụng xuyên suốt
+│   │   ├── SharedUI.jsx                  # PortalShell (@container), biểu đồ SVG, VietQR & in hóa đơn
+│   │   ├── WeeklyShiftCalendar.jsx       # Ma trận lịch phân ca 7 ngày & ràng buộc 10–18 người/ca
+│   │   ├── AttendanceBoard.jsx           # Bảng giám sát Check-in / Check-out toàn quán
+│   │   ├── ShiftDutyWorkspace.jsx        # Chấm công, Checklist theo vai trò & Bảng lương cá nhân
+│   │   └── FeedbackWorkspace.jsx         # Hộp thư góp ý & phản ánh nội bộ/khách hàng
+│   └── portals/                          # 7 phân hệ nghiệp vụ tách biệt theo vai trò (RBAC)
+│       ├── OwnerPortal.jsx               # Chủ quán: Dashboard, Tài chính 50/50, KPI, Lương, RFM
+│       ├── ManagerPortal.jsx             # Quản lý: Điều hành bàn, Phân ca, Thực đơn, Kho 89 NL & PO
+│       ├── StaffPortal.jsx               # Nhân viên: POS 20 bàn, Chuông gọi bàn, Món từ bếp KDS
+│       ├── KitchenPortal.jsx             # Đầu bếp: Bảng KDS 4 cột & Tự động trừ kho định lượng
+│       ├── CashierPortal.jsx             # Thu ngân: Tiền mặt/VietQR, Sổ quỹ & Chốt ca đối chiếu két
+│       ├── SupportPortal.jsx             # Bảo vệ & Tạp vụ: Chấm công, Checklist riêng & Lịch ca
+│       └── CustomerPortal.jsx            # Khách hàng: Thực đơn 30 món, Giỏ hàng, Voucher + Điểm 60p
+├── server/                               # TẦNG 2: Backend RESTful API (Node.js v24 + Express 5 — 4 tệp)
+│   ├── index.mjs                         # 69 RESTful API endpoints & Static server (cổng 3001)
+│   ├── db.mjs                            # Lược đồ 41 bảng SQLite (WAL), migration & syncPayrollCashbook
+│   ├── seed.mjs                          # Nạp dữ liệu chuẩn từ Excel 54 sheet vào SQLite
+│   └── xlsxReader.mjs                    # Trình đọc tệp .xlsx thuần ES Modules không thư viện ngoài
+├── data/                                 # TẦNG 3: Cơ sở dữ liệu & Đối soát Excel
+│   ├── bepviet.sqlite                    # Cơ sở dữ liệu SQLite chính (đã WAL checkpoint sạch)
+│   ├── Bep_Viet_POS_Du_Lieu.xlsx         # Bộ dữ liệu đối soát 54 sheet
+│   └── Danh_sach_mon_an.xlsx             # Danh mục 30 món ăn chuẩn 3 miền
+├── public/                               # Tài nguyên tĩnh
+│   ├── favicon.svg                       # Biểu tượng thương hiệu Bếp Việt
+│   └── images/dishes/                    # 30 hình ảnh món ăn thực tế (MC*, MP*, NU*, TM*)
+├── docs/                                 # Tài liệu kỹ thuật & sơ đồ thiết kế hệ thống
+│   ├── CAU_TRUC_MA_NGUON.md              # Bản đồ chi tiết logic từng tệp mã nguồn
+│   └── diagrams/                         # 4 sơ đồ kiến trúc, Use Case, Quy trình & Core ERD
+├── index.html                            # Khung HTML gốc nạp ứng dụng SPA
+├── package.json & package-lock.json      # Khai báo phụ thuộc & kịch bản npm
+├── vite.config.js                        # Cấu hình đóng gói Vite 6 + Tailwind CSS v4
+└── README.md                             # Tài liệu tổng quan & hướng dẫn cài đặt
 ```
 
 ---

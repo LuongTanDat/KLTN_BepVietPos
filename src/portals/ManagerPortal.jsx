@@ -2340,7 +2340,7 @@ export default function ManagerPortal({
           onClick={() => setEditingShift(null)}
         >
           <div
-            className="bv-scale-in bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-[#E6E0D3] space-y-4 text-xs"
+            className="bv-scale-in bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-[#E6E0D3] space-y-4 text-xs"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-[#EAE4D7] pb-3.5">
@@ -2375,8 +2375,8 @@ export default function ManagerPortal({
               onSubmit={handleSaveShiftLimits}
               className="bg-[#FBF9F5] p-4 rounded-2xl border border-[#E6E0D3] space-y-3"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-extrabold text-[12px] text-[#143623]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-extrabold text-[13px] text-[#143623]">
                   Giới hạn số lượng Slot tối đa / vị trí
                 </span>
                 <button
@@ -2387,10 +2387,11 @@ export default function ManagerPortal({
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 items-end">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-end">
                 <div className="min-w-0">
-                  <label className="block text-[11px] font-bold text-[#4B6154] mb-1 whitespace-nowrap">
-                    Quản lý tối đa (1)
+                  <label className="flex items-baseline justify-between gap-1 text-[11.5px] font-bold text-[#4B6154] mb-1.5 leading-snug">
+                    <span>Quản lý</span>
+                    <span className="text-[10.5px] font-semibold text-gray-400 shrink-0">(1)</span>
                   </label>
                   <FormattedNumberInput
                     min={1}
@@ -2402,8 +2403,9 @@ export default function ManagerPortal({
                   />
                 </div>
                 <div className="min-w-0">
-                  <label className="block text-[11px] font-bold text-[#4B6154] mb-1 whitespace-nowrap">
-                    Thu ngân tối đa (1)
+                  <label className="flex items-baseline justify-between gap-1 text-[11.5px] font-bold text-[#4B6154] mb-1.5 leading-snug">
+                    <span>Thu ngân</span>
+                    <span className="text-[10.5px] font-semibold text-gray-400 shrink-0">(1)</span>
                   </label>
                   <FormattedNumberInput
                     min={1}
@@ -2415,8 +2417,9 @@ export default function ManagerPortal({
                   />
                 </div>
                 <div className="min-w-0">
-                  <label className="block text-[11px] font-bold text-[#4B6154] mb-1 whitespace-nowrap">
-                    Đầu bếp tối đa (1–2)
+                  <label className="flex items-baseline justify-between gap-1 text-[11.5px] font-bold text-[#4B6154] mb-1.5 leading-snug">
+                    <span>Đầu bếp</span>
+                    <span className="text-[10.5px] font-semibold text-gray-400 shrink-0">(1–2)</span>
                   </label>
                   <FormattedNumberInput
                     min={1}
@@ -2428,8 +2431,9 @@ export default function ManagerPortal({
                   />
                 </div>
                 <div className="min-w-0">
-                  <label className="block text-[11px] font-bold text-[#4B6154] mb-1 whitespace-nowrap">
-                    Bếp phụ tối đa (2–4)
+                  <label className="flex items-baseline justify-between gap-1 text-[11.5px] font-bold text-[#4B6154] mb-1.5 leading-snug">
+                    <span>Bếp phụ</span>
+                    <span className="text-[10.5px] font-semibold text-gray-400 shrink-0">(2–4)</span>
                   </label>
                   <FormattedNumberInput
                     min={2}
@@ -2441,8 +2445,9 @@ export default function ManagerPortal({
                   />
                 </div>
                 <div className="min-w-0">
-                  <label className="block text-[11px] font-bold text-[#4B6154] mb-1 whitespace-nowrap">
-                    Nhân viên tối đa (3–6)
+                  <label className="flex items-baseline justify-between gap-1 text-[11.5px] font-bold text-[#4B6154] mb-1.5 leading-snug">
+                    <span>Nhân viên</span>
+                    <span className="text-[10.5px] font-semibold text-gray-400 shrink-0">(3–6)</span>
                   </label>
                   <FormattedNumberInput
                     min={3}
@@ -2454,8 +2459,9 @@ export default function ManagerPortal({
                   />
                 </div>
                 <div className="min-w-0">
-                  <label className="block text-[11px] font-bold text-[#4B6154] mb-1 whitespace-nowrap">
-                    Bảo vệ tối đa (1–2)
+                  <label className="flex items-baseline justify-between gap-1 text-[11.5px] font-bold text-[#4B6154] mb-1.5 leading-snug">
+                    <span>Bảo vệ</span>
+                    <span className="text-[10.5px] font-semibold text-gray-400 shrink-0">(1–2)</span>
                   </label>
                   <FormattedNumberInput
                     min={1}
@@ -2467,8 +2473,9 @@ export default function ManagerPortal({
                   />
                 </div>
                 <div className="min-w-0">
-                  <label className="block text-[11px] font-bold text-[#4B6154] mb-1 whitespace-nowrap">
-                    Tạp vụ tối đa (1–2)
+                  <label className="flex items-baseline justify-between gap-1 text-[11.5px] font-bold text-[#4B6154] mb-1.5 leading-snug">
+                    <span>Tạp vụ</span>
+                    <span className="text-[10.5px] font-semibold text-gray-400 shrink-0">(1–2)</span>
                   </label>
                   <FormattedNumberInput
                     min={1}
@@ -2478,6 +2485,22 @@ export default function ManagerPortal({
                     placeholder="2"
                     className="w-full px-3 py-1.5 rounded-xl border border-[#D4DDD7] bg-white font-extrabold text-[#123524] tabular-nums focus:outline-none focus:border-[#0E6B3C]"
                   />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-baseline justify-between gap-1 text-[11.5px] font-bold text-[#0B5B33] mb-1.5 leading-snug">
+                    <span>Tổng tối đa</span>
+                    <span className="text-[10.5px] font-semibold text-emerald-700/70 shrink-0">(10–18)</span>
+                  </div>
+                  <div className="w-full px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/80 font-extrabold text-[#0B5B33] tabular-nums text-center">
+                    {Number(editingShift.max_manager ?? 1) +
+                      Number(editingShift.max_cashier ?? 1) +
+                      Number(editingShift.max_head_chef ?? 2) +
+                      Number(editingShift.max_asst_chef ?? 4) +
+                      Number(editingShift.max_staff ?? 6) +
+                      Number(editingShift.max_security ?? 2) +
+                      Number(editingShift.max_janitor ?? 2)}{' '}
+                    người/ca
+                  </div>
                 </div>
               </div>
             </form>

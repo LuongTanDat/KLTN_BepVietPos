@@ -6,9 +6,12 @@ dist/
 *.sqlite-wal
 *.sqlite-shm
 
-# Thesis Word documents, handoff exports & archives
+# Thesis Word/PDF documents, handoff exports & archives
 *.docx
+*.pdf
 *.zip
+~$*
+Share_Data_ChatGPT/
 HO_SO_DU_AN_CHO_CHATGPT.md
 
 # OS / Editor files

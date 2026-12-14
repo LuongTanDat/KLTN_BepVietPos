@@ -2809,15 +2809,17 @@ app.get('/api/owner/overview', (req, res) => {
   const targetAmount = Number(target?.target_amount || 360000000);
   const targetPct = targetAmount > 0 ? +((totalNetRevenue / targetAmount) * 100).toFixed(1) : 100;
 
-  const subtotalVal = Number(paidAgg?.subtotal || totalNetRevenue);
   const vDiscVal = Number(paidAgg?.v_disc || 0);
   const pDiscVal = Number(paidAgg?.p_disc || 0);
+  // Standardize gross food sales to the exact pre-tax (before VAT & Service Fee) basis
+  // so that: grossFoodExTax - voucherDiscount - pointsDiscount === foodRevenueExTax (0 VND discrepancy)
+  const grossFoodExTax = foodRevenueExTax + vDiscVal + pDiscVal;
   const grossProfitVal = foodRevenueExTax + totalServiceFee - totalCogs;
   const netCashFlow = totalNetRevenue - totalExpense;
   const netAfterVatCashFlow = totalNetRevenue - totalVat - totalExpense;
   const marginPct = totalNetRevenue > 0 ? +((netCashFlow / totalNetRevenue) * 100).toFixed(2) : 0;
   const financial30d = [
-    { id: 1, item_name: 'Tổng tiền món trước giảm', amount: subtotalVal, explanation: `Tổng giá trị món của ${totalCompletedOrders} đơn đã thanh toán` },
+    { id: 1, item_name: 'Tổng tiền món trước giảm', amount: grossFoodExTax, explanation: `Giá trị món trước VAT & DV (${totalCompletedOrders.toLocaleString('vi-VN')} đơn hoàn thành)` },
     { id: 2, item_name: 'Giảm Voucher', amount: vDiscVal, explanation: 'Tổng giảm trực tiếp theo Voucher trong kỳ' },
     { id: 3, item_name: 'Giảm điểm thành viên', amount: pDiscVal, explanation: 'Điểm đã sử dụng (1 điểm = 1 VNĐ)' },
     { id: 4, item_name: 'Doanh thu món thuần (trước VAT & DV)', amount: foodRevenueExTax, explanation: 'Doanh thu bán hàng sau giảm giá, chưa tính VAT & Phí DV' },

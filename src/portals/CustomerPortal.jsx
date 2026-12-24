@@ -1208,7 +1208,7 @@ export default function CustomerPortal({
                     <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/92 backdrop-blur-xs text-[#0B5B33] text-[10.5px] font-extrabold shadow-xs">
                         <Crown className="w-3 h-3 text-amber-500" />
-                        {lang === 'en' ? 'Chef Pick' : 'Gợi ý bếp trưởng'}
+                        {lang === 'en' ? 'Suggested' : 'Gợi ý'}
                       </span>
                       {currentHeroDish.region && (
                         <span className="px-2 py-0.5 rounded-full bg-black/55 backdrop-blur-xs text-white text-[10.5px] font-bold">

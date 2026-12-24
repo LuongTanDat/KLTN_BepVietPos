@@ -1983,16 +1983,16 @@ export default function CustomerPortal({
                     </div>
 
                     {/* Vouchers Quick Apply */}
-                    <div className="md:col-span-3 bv-card rounded-2xl p-3.5 flex flex-col justify-between">
-                      <div className="flex items-center justify-between text-xs font-extrabold text-[#143623] mb-1.5">
+                    <div className="md:col-span-3 bv-card rounded-2xl p-3 sm:p-3.5 flex flex-col justify-between">
+                      <div className="flex items-center justify-between text-xs font-extrabold text-[#143623] mb-2 md:mb-1.5">
                         <span className="flex items-center gap-1">
-                          <Gift className="w-3.5 h-3.5 text-red-500" /> {tKey(lang, 'memberPromos')}
+                          <Gift className="w-3.5 h-3.5 text-red-500 shrink-0" /> {tKey(lang, 'memberPromos')}
                         </span>
-                        <button onClick={() => setNavTab('promos')} className="text-[11px] text-[#0E6B3C] hover:underline cursor-pointer">
+                        <button onClick={() => setNavTab('promos')} className="text-[11px] text-[#0E6B3C] hover:underline whitespace-nowrap cursor-pointer">
                           {tKey(lang, 'seeAll')}
                         </button>
                       </div>
-                      <div className="space-y-1.5">
+                      <div className="grid grid-cols-2 md:grid-cols-1 gap-2 md:gap-1.5">
                         {vouchers.slice(0, 2).map((v) => (
                           <button
                             key={v.id}
@@ -2001,17 +2001,19 @@ export default function CustomerPortal({
                               setCartDrawerOpen(true);
                               showToast(`Đã chọn mã ${v.code}`);
                             }}
-                            className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl border text-left text-xs transition-all duration-200 hover:-translate-y-0.5 active:scale-98 cursor-pointer ${
+                            className={`w-full flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-xl border text-left text-xs transition-all duration-200 hover:-translate-y-0.5 active:scale-98 cursor-pointer min-w-0 ${
                               selectedVoucher === v.code
                                 ? 'bg-emerald-50 border-emerald-400 shadow-2xs'
                                 : 'bg-[#FFF9F2] border-amber-200/70 hover:border-amber-400 hover:shadow-2xs'
                             }`}
                           >
-                            <span className="truncate">
+                            <span className="truncate min-w-0">
                               <strong className="text-[#0B5B33]">{v.code}</strong>{' '}
-                              <span className="text-[11px] text-gray-600">(-{v.discount_value / 1000}k)</span>
+                              <span className="text-[10.5px] sm:text-[11px] text-gray-600">(-{v.discount_value / 1000}k)</span>
                             </span>
-                            <span className="text-[10.5px] font-bold text-amber-800 whitespace-nowrap ml-1">{tKey(lang, 'useNow')}</span>
+                            <span className="px-1.5 py-0.5 rounded-md bg-amber-100/80 md:bg-transparent md:p-0 text-[10px] md:text-[10.5px] font-extrabold text-amber-800 whitespace-nowrap shrink-0">
+                              {tKey(lang, 'useNow')}
+                            </span>
                           </button>
                         ))}
                       </div>
@@ -2019,51 +2021,69 @@ export default function CustomerPortal({
                   </div>
 
                   {/* 1. LỊCH SỬ MUA LẠI MÓN CŨ (Personalized Buy-Again Strip from Live Customer Orders) */}
-                  <section className="bv-card rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-[#F3FBF6] via-white to-[#FFFDF7] border border-emerald-200/80 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
+                  <section className="bv-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 bg-gradient-to-r from-[#F3FBF6] via-white to-[#FFFDF7] border border-emerald-200/80 space-y-2.5 sm:space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         <div className="w-8 h-8 rounded-xl bg-emerald-100 text-[#0B5B33] flex items-center justify-center shrink-0">
                           <History className="w-4 h-4" />
                         </div>
-                        <div>
-                          <h2 className="text-sm sm:text-base font-extrabold text-[#123524] flex items-center gap-2">
-                            <span>{lang === 'en' ? 'Buy Again – Your Past Favorites' : 'Lịch sử mua lại món cũ'}</span>
+                        <div className="min-w-0 flex-1">
+                          <h2 className="text-[13.5px] sm:text-base font-extrabold text-[#123524] flex flex-wrap items-center gap-1.5 sm:gap-2 leading-tight">
+                            <span className="whitespace-nowrap">
+                              {lang === 'en' ? 'Buy Again' : (
+                                <>
+                                  <span className="sm:hidden">Mua lại món cũ</span>
+                                  <span className="hidden sm:inline">Lịch sử mua lại món cũ</span>
+                                </>
+                              )}
+                            </span>
                             {customerDetail?.customer && (
-                              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-[#0B5B33] text-[10.5px] font-bold">
-                                {customerDetail.customer.id} • {customerDetail.customer.name}
+                              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-[#0B5B33] text-[10.5px] font-bold whitespace-nowrap max-w-full truncate">
+                                {customerDetail.customer.id}
+                                <span className="hidden sm:inline"> • {customerDetail.customer.name}</span>
                               </span>
                             )}
                           </h2>
-                          <p className="text-[11px] text-[#556B5E]">
+                          <p className="text-[11px] text-[#556B5E] truncate mt-0.5">
                             {activeCustomerId
                               ? lang === 'en'
-                                ? `Quickly reorder dishes you've loved across ${pastPurchaseData.totalPastOrders} past orders`
-                                : `Đặt lại nhanh các món bạn đã từng thưởng thức trong ${pastPurchaseData.totalPastOrders} đơn trước đây`
+                                ? `Quickly reorder from ${pastPurchaseData.totalPastOrders} past orders`
+                                : (
+                                  <>
+                                    <span className="sm:hidden">Đặt nhanh từ {pastPurchaseData.totalPastOrders} đơn trước đây</span>
+                                    <span className="hidden sm:inline">Đặt lại nhanh các món bạn đã từng thưởng thức trong {pastPurchaseData.totalPastOrders} đơn trước đây</span>
+                                  </>
+                                )
                               : lang === 'en'
-                              ? 'Select a member account to see and reorder your past dishes'
-                              : 'Chọn tài khoản thành viên để xem và mua lại nhanh các món bạn từng đặt'}
+                              ? 'Select a member account to reorder past dishes'
+                              : 'Chọn thành viên để mua lại nhanh các món từng đặt'}
                           </p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
                         {pastPurchaseData.latestOrder ? (
                           <button
                             type="button"
                             onClick={reorderLastOrder}
-                            className="bv-btn-primary px-3.5 py-1.5 rounded-full text-white text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                            className="flex-1 sm:flex-none bv-btn-primary px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-white text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer min-w-0"
                           >
-                            <RotateCcw className="w-3.5 h-3.5" />
-                            <span>
+                            <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                            <span className="truncate">
                               {lang === 'en'
                                 ? `Reorder #${pastPurchaseData.latestOrder.id}`
-                                : `Mua lại đơn #${pastPurchaseData.latestOrder.id}`}
+                                : (
+                                  <>
+                                    <span className="sm:hidden">Mua lại #{pastPurchaseData.latestOrder.id}</span>
+                                    <span className="hidden sm:inline">Mua lại đơn #{pastPurchaseData.latestOrder.id}</span>
+                                  </>
+                                )}
                             </span>
                           </button>
                         ) : !activeCustomerId ? (
                           <button
                             type="button"
                             onClick={() => setActiveCustomerId('KH001')}
-                            className="bv-btn-primary px-3.5 py-1.5 rounded-full text-white text-xs font-extrabold cursor-pointer"
+                            className="flex-1 sm:flex-none bv-btn-primary px-3.5 py-1.5 rounded-xl sm:rounded-full text-white text-xs font-extrabold cursor-pointer"
                           >
                             {lang === 'en' ? 'Sign in as KH001' : 'Xem lịch sử mẫu (KH001)'}
                           </button>
@@ -2072,9 +2092,14 @@ export default function CustomerPortal({
                           <button
                             type="button"
                             onClick={() => setNavTab('orders')}
-                            className="px-3 py-1.5 rounded-full bg-white hover:bg-emerald-50 border border-emerald-200 text-[#0B5B33] text-xs font-bold whitespace-nowrap cursor-pointer"
+                            className={`${pastPurchaseData.latestOrder ? 'shrink-0' : 'flex-1 sm:flex-none'} px-2.5 sm:px-3 py-1.5 rounded-xl sm:rounded-full bg-white hover:bg-emerald-50 border border-emerald-200 text-[#0B5B33] text-[11px] sm:text-xs font-bold flex items-center justify-center whitespace-nowrap cursor-pointer`}
                           >
-                            {lang === 'en' ? 'Order History →' : 'Tất cả đơn cũ →'}
+                            {lang === 'en' ? 'History →' : (
+                              <>
+                                <span className="sm:hidden">Tất cả đơn →</span>
+                                <span className="hidden sm:inline">Tất cả đơn cũ →</span>
+                              </>
+                            )}
                           </button>
                         )}
                       </div>

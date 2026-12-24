@@ -845,8 +845,8 @@ export default function CustomerPortal({
                   {storeInfo.brandName}
                 </span>
               </span>
-              <span className="hidden md:inline min-[880px]:hidden"><BrandLogo light size="sm" compact /></span>
-              <span className="hidden min-[880px]:inline"><BrandLogo light size="xs" /></span>
+              <span className="hidden md:inline lg:hidden"><BrandLogo light size="sm" compact /></span>
+              <span className="hidden lg:inline"><BrandLogo light size="xs" /></span>
             </button>
           </div>
 
@@ -1103,9 +1103,9 @@ export default function CustomerPortal({
                   title={`${tKey(lang, 'cart')} (${cartCount})`}
                   className="relative inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full bg-amber-50/95 hover:bg-white border border-amber-200/80 hover:border-amber-300 text-[#0B5B33] transition-all active:scale-95 cursor-pointer shadow-[0_4px_12px_-3px_rgba(4,35,20,0.3)] shrink-0"
                 >
-                  <ShoppingCart className="w-4 h-4 md:w-[17px] md:h-[17px] shrink-0" />
+                  <ShoppingCart className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0" />
                   {cartCount > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none flex items-center justify-center tabular-nums ring-2 ring-[#0E6439] shadow-xs">
+                    <span className="absolute -top-1.5 -right-1.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#DC2626] text-white text-[9px] font-extrabold leading-none flex items-center justify-center tabular-nums shadow-xs">
                       {cartBadgeText}
                     </span>
                   )}
@@ -2738,7 +2738,7 @@ export default function CustomerPortal({
           >
             <div className="relative flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-[#FEF3C7] to-[#FDE68A] border-[1.5px] border-[#F59E0B] shadow-xs shrink-0">
               <ShoppingCart className="w-4 h-4 text-[#094D2B] shrink-0" />
-              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none flex items-center justify-center tabular-nums ring-2 ring-[#0B5B33] shadow-xs">
+              <span className="absolute -top-1.5 -right-1.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#DC2626] text-white text-[9px] font-extrabold leading-none flex items-center justify-center tabular-nums shadow-xs">
                 {(() => {
                   const n = cart.reduce((s, i) => s + i.qty, 0);
                   return n > 99 ? '99+' : n;

@@ -1107,8 +1107,8 @@ export default function CustomerPortal({
           </div>
         </div>
 
-        {/* Mobile Centered Nav Strip (< 768px only) */}
-        <nav className="md:hidden border-t border-white/15 px-2.5 py-1.5 flex items-center sm:justify-center gap-1 overflow-x-auto no-scrollbar bg-[#074224]/30">
+        {/* Mobile 5-Column Full-Visible Nav Strip (< 768px only, zero right-edge clipping) */}
+        <nav className="md:hidden border-t border-white/15 px-1 sm:px-2.5 py-1 sm:py-1.5 grid grid-cols-5 sm:flex sm:items-center sm:justify-center gap-0.5 sm:gap-1 bg-[#074224]/30">
           {[
             { id: 'home', label: tKey(lang, 'home'), icon: Home },
             { id: 'about', label: tKey(lang, 'about'), icon: Info },
@@ -1121,17 +1121,20 @@ export default function CustomerPortal({
             return (
               <button
                 key={t.id}
-                onClick={() => setNavTab(t.id)}
-                className={`group relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer hover:bg-white/12 ${
+                onClick={() => {
+                  setNavTab(t.id);
+                  window.scrollTo({ top: 0, behavior: 'instant' });
+                }}
+                className={`group relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-0.5 sm:px-3 py-1 sm:py-1.5 rounded-xl sm:rounded-full text-[10px] sm:text-xs leading-tight font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer hover:bg-white/12 ${
                   active
                     ? 'text-[#FDE68A]'
                     : 'text-white/90 hover:text-[#FEF08A]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                <span>{t.label}</span>
+                <span className="truncate max-w-full">{t.label}</span>
                 <span
-                  className={`pointer-events-none absolute left-2.5 right-2.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#FDE68A] via-[#FCD34D] to-[#F59E0B] transition-all duration-300 origin-center ${
+                  className={`pointer-events-none absolute left-1.5 right-1.5 sm:left-2.5 sm:right-2.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#FDE68A] via-[#FCD34D] to-[#F59E0B] transition-all duration-300 origin-center ${
                     active
                       ? 'scale-x-100 opacity-100'
                       : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-90'
@@ -1149,11 +1152,11 @@ export default function CustomerPortal({
           <div className="pointer-events-none absolute -top-20 -right-12 w-80 h-80 rounded-full bg-amber-300/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 left-1/4 w-80 h-80 rounded-full bg-emerald-300/18 blur-3xl" />
 
-          <div className="relative max-w-[1360px] mx-auto px-4 lg:px-6 py-6 sm:py-8 flex flex-col lg:flex-row items-center justify-between gap-6 xl:gap-7">
+          <div className="relative max-w-[1360px] mx-auto px-3.5 sm:px-4 lg:px-6 py-4 sm:py-8 flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6 xl:gap-7">
             {/* Left Editorial Content + Full-Readable 3 Culinary Pillars + CTAs */}
-            <div className="relative flex-1 min-w-0 space-y-3.5 max-w-[760px]">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs border border-emerald-200/80 text-[#0B5B33] text-[11px] font-extrabold shadow-2xs">
+            <div className="relative flex-1 min-w-0 w-full space-y-3 sm:space-y-3.5 max-w-[760px]">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs border border-emerald-200/80 text-[#0B5B33] text-[11px] font-extrabold shadow-2xs">
                   <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                   {storeInfo.brandName} • {lang === 'en' ? 'Authentic Heritage Taste' : 'Chuẩn vị truyền thống 3 miền'}
                 </span>
@@ -1164,7 +1167,7 @@ export default function CustomerPortal({
               </div>
 
               <div className="space-y-1.5">
-                <h1 className="text-[21px] sm:text-3xl xl:text-[35px] font-extrabold text-[#0B4627] leading-snug sm:leading-tight tracking-tight text-balance">
+                <h1 className="text-[22px] sm:text-3xl xl:text-[35px] font-extrabold text-[#0B4627] leading-snug sm:leading-tight tracking-tight text-balance">
                   {tKey(lang, 'heroTitle')}
                 </h1>
                 <p className="text-xs sm:text-[13.5px] text-[#354E40] leading-relaxed max-w-2xl">
@@ -1174,8 +1177,44 @@ export default function CustomerPortal({
                 </p>
               </div>
 
+              {/* Compact Mobile Featured Dish Spotlight (< 640px) */}
+              {currentHeroDish && (
+                <div className="flex sm:hidden items-center gap-3 p-2.5 rounded-2xl bg-white/88 backdrop-blur-xs border border-white shadow-[0_6px_18px_-8px_rgba(11,91,51,0.22)]">
+                  <button
+                    type="button"
+                    onClick={() => currentHeroDish?.price && setSelectedDishModal(currentHeroDish)}
+                    className="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-amber-300 via-white to-emerald-400 shrink-0 shadow-sm cursor-pointer"
+                  >
+                    <img
+                      src={currentHeroDish.image_url}
+                      alt={dishDisplayName(currentHeroDish, lang)}
+                      className="w-full h-full object-cover rounded-full"
+                    />
+                  </button>
+                  <div className="min-w-0 flex-1">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-amber-700">
+                      <Crown className="w-3 h-3 text-amber-500" />
+                      {lang === 'en' ? 'Chef Pick' : 'Gợi ý bếp trưởng'}
+                    </span>
+                    <div className="text-xs font-extrabold text-[#0B4627] truncate">
+                      {dishDisplayName(currentHeroDish, lang)}
+                    </div>
+                    <div className="text-xs font-extrabold text-[#0B5B33] tabular-nums">
+                      {formatVND(currentHeroDish.price)}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => addToCart(currentHeroDish.id)}
+                    className="px-3 py-1.5 rounded-xl bg-[#0E6B3C] text-white text-[11px] font-extrabold whitespace-nowrap shrink-0 active:scale-95 cursor-pointer"
+                  >
+                    + {lang === 'en' ? 'Order' : 'Đặt ngay'}
+                  </button>
+                </div>
+              )}
+
               {/* 3 Spacious Culinary Craftsmanship Highlights (Zero "..." Truncation!) */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-0.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5 pt-0.5">
                 {[
                   {
                     icon: UtensilsCrossed,
@@ -1200,7 +1239,7 @@ export default function CustomerPortal({
                   return (
                     <div
                       key={pillar.title}
-                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-white/80 backdrop-blur-xs border border-white/95 shadow-[0_2px_12px_-4px_rgba(11,91,51,0.12)]"
+                      className="flex items-center gap-2.5 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-2xl bg-white/80 backdrop-blur-xs border border-white/95 shadow-[0_2px_12px_-4px_rgba(11,91,51,0.12)]"
                     >
                       <div className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${pillar.accent}`}>
                         <PIcon className="w-4 h-4" />
@@ -1214,27 +1253,27 @@ export default function CustomerPortal({
                 })}
               </div>
 
-              {/* CTAs + Live Address */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              {/* CTAs + Live Address — Balanced 2-row grid on mobile (7/5 split prevents truncation at 360px!) */}
+              <div className="grid grid-cols-12 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
                 <button
                   onClick={() => document.getElementById('bepviet-menu-section')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="bv-btn-primary px-5 py-2.5 rounded-full text-white text-xs font-bold whitespace-nowrap cursor-pointer"
+                  className="col-span-12 sm:w-auto bv-btn-primary px-5 py-2.5 rounded-full text-white text-xs font-bold whitespace-nowrap flex items-center justify-center cursor-pointer"
                 >
                   {tKey(lang, 'viewMenuBtn')} →
                 </button>
                 <button
                   onClick={() => setShowCallModal(true)}
-                  className="px-4 py-2.5 rounded-full bg-white/92 hover:bg-white text-[#0B5B33] border border-emerald-200 hover:border-emerald-400 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shadow-2xs hover:shadow-sm transition-all active:scale-95 cursor-pointer"
+                  className="col-span-7 sm:w-auto px-2.5 sm:px-4 py-2.5 rounded-full bg-white/92 hover:bg-white text-[#0B5B33] border border-emerald-200 hover:border-emerald-400 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs hover:shadow-sm transition-all active:scale-95 cursor-pointer"
                 >
-                  <BellRing className="w-3.5 h-3.5 text-amber-600" />
-                  {tKey(lang, 'callStaffTableBtn')}
+                  <BellRing className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <span>{tKey(lang, 'callStaffTableBtn')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowFeedbackModal(true)}
-                  className="px-4 py-2.5 rounded-full bg-white/92 hover:bg-emerald-50 text-[#0B5B33] border border-emerald-200 hover:border-emerald-400 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shadow-2xs hover:shadow-sm transition-all active:scale-95 cursor-pointer"
+                  className="col-span-5 sm:w-auto px-2.5 sm:px-4 py-2.5 rounded-full bg-white/92 hover:bg-emerald-50 text-[#0B5B33] border border-emerald-200 hover:border-emerald-400 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs hover:shadow-sm transition-all active:scale-95 cursor-pointer"
                 >
-                  <MessageSquarePlus className="w-3.5 h-3.5 text-[#0E6B3C]" />
+                  <MessageSquarePlus className="w-3.5 h-3.5 text-[#0E6B3C] shrink-0" />
                   <span>{lang === 'en' ? 'Send Feedback' : 'Góp ý kiến'}</span>
                 </button>
                 <span className="hidden xl:inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#3C5849] ml-1">
@@ -1358,7 +1397,7 @@ export default function CustomerPortal({
       )}
 
       {/* Spacious Full-Width Storefront Canvas (Cart opens as smooth slide-over Drawer!) */}
-      <main className="max-w-[1360px] w-full mx-auto px-4 lg:px-6 py-5 flex-1">
+      <main className="max-w-[1360px] w-full mx-auto px-3.5 sm:px-4 lg:px-6 py-4 sm:py-5 flex-1">
         <div key={navTab} className="space-y-5 min-w-0 bv-animate-in">
           {lastPlacedOrder && (
             <div className="bv-scale-in bg-emerald-50/95 border border-emerald-300 rounded-2xl p-4 space-y-3 shadow-sm">
@@ -1405,42 +1444,42 @@ export default function CustomerPortal({
 
           {/* ABOUT TAB */}
           {navTab === 'about' && (
-            <div className="bv-card rounded-3xl p-6 space-y-5">
-              <div className="grid md:grid-cols-12 gap-6 items-center">
+            <div className="bv-card rounded-3xl p-4 sm:p-6 space-y-5">
+              <div className="grid md:grid-cols-12 gap-5 sm:gap-6 items-center">
                 <div className="md:col-span-7 space-y-3">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-[#0E6B3C] text-xs font-bold">
                     <Sparkles className="w-3.5 h-3.5" /> {storeInfo.brandName}
                   </span>
-                  <h2 className="text-2xl font-extrabold text-[#113622]">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#113622] leading-snug">
                     {lang === 'en'
                       ? `${storeInfo.brandName} – Preserving Traditional 3-Region Vietnamese Cuisine`
                       : `${storeInfo.brandName} – Gìn giữ tinh hoa ẩm thực ba miền`}
                   </h2>
-                  <p className="text-sm text-[#4B6153] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#4B6153] leading-relaxed">
                     {lang === 'en'
                       ? `Born from the love for Vietnamese family meals, ${storeInfo.brandName} brings together 30 authentic Northern, Central, and Southern dishes, beverages, and sweet soups crafted daily from fresh traceable ingredients.`
                       : `Khởi nguồn từ tình yêu với mâm cơm gia đình Việt Nam, ${storeInfo.brandName} quy tụ 30 món ăn, thức uống và chè tráng miệng đặc sắc từ Bắc – Trung – Nam. Mỗi khẩu phần được chuẩn hóa định lượng nguyên liệu tươi sạch từ 5 nhà cung cấp uy tín.`}
                   </p>
-                  <div className="grid grid-cols-3 gap-3 pt-1">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
                     <div className="p-3 rounded-2xl bg-[#F6FBF8] border border-emerald-100">
-                      <div className="text-lg font-extrabold text-[#0B5B33]">30 {lang === 'en' ? 'Dishes' : 'Món'}</div>
+                      <div className="text-base sm:text-lg font-extrabold text-[#0B5B33]">30 {lang === 'en' ? 'Dishes' : 'Món'}</div>
                       <div className="text-xs text-gray-600">{lang === 'en' ? 'North • Central • South' : 'Chuẩn vị Bắc–Trung–Nam'}</div>
                     </div>
                     <div className="p-3 rounded-2xl bg-[#FFF9ED] border border-amber-100">
-                      <div className="text-lg font-extrabold text-amber-700">{tables.length} {lang === 'en' ? 'Tables' : 'Bàn ăn'}</div>
+                      <div className="text-base sm:text-lg font-extrabold text-amber-700">{tables.length} {lang === 'en' ? 'Tables' : 'Bàn ăn'}</div>
                       <div className="text-xs text-gray-600">{lang === 'en' ? 'Indoor & Garden' : 'Trong nhà & Ngoài trời'}</div>
                     </div>
-                    <div className="p-3 rounded-2xl bg-[#F4F7FF] border border-blue-100">
-                      <div className="text-lg font-extrabold text-blue-800 whitespace-nowrap truncate" title={storeInfo.hours}>{storeInfo.shortHours}</div>
+                    <div className="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-[#F4F7FF] border border-blue-100 flex sm:block items-center justify-between gap-2">
+                      <div className="text-base sm:text-lg font-extrabold text-blue-800 whitespace-nowrap" title={storeInfo.hours}>{storeInfo.shortHours}</div>
                       <div className="text-xs text-gray-600">{lang === 'en' ? 'Open Every Day' : 'Phục vụ mỗi ngày'}</div>
                     </div>
                   </div>
                 </div>
-                <div className="md:col-span-5 grid grid-cols-2 gap-3">
-                  <img src="/images/dishes/MC01.png" alt="Phở bò tái" className="rounded-2xl h-36 w-full object-cover shadow-sm hover:scale-[1.03] transition-transform duration-300" />
-                  <img src="/images/dishes/MC04.png" alt="Bún chả Hà Nội" className="rounded-2xl h-36 w-full object-cover shadow-sm mt-3 hover:scale-[1.03] transition-transform duration-300" />
-                  <img src="/images/dishes/MC03.png" alt="Cơm tấm" className="rounded-2xl h-36 w-full object-cover shadow-sm -mt-3 hover:scale-[1.03] transition-transform duration-300" />
-                  <img src="/images/dishes/MP01.png" alt="Gỏi cuốn" className="rounded-2xl h-36 w-full object-cover shadow-sm hover:scale-[1.03] transition-transform duration-300" />
+                <div className="md:col-span-5 grid grid-cols-2 gap-2.5 sm:gap-3">
+                  <img src="/images/dishes/MC01.png" alt="Phở bò tái" className="rounded-2xl h-32 sm:h-36 w-full object-cover shadow-sm hover:scale-[1.03] transition-transform duration-300" />
+                  <img src="/images/dishes/MC04.png" alt="Bún chả Hà Nội" className="rounded-2xl h-32 sm:h-36 w-full object-cover shadow-sm sm:mt-3 hover:scale-[1.03] transition-transform duration-300" />
+                  <img src="/images/dishes/MC03.png" alt="Cơm tấm" className="rounded-2xl h-32 sm:h-36 w-full object-cover shadow-sm sm:-mt-3 hover:scale-[1.03] transition-transform duration-300" />
+                  <img src="/images/dishes/MP01.png" alt="Gỏi cuốn" className="rounded-2xl h-32 sm:h-36 w-full object-cover shadow-sm hover:scale-[1.03] transition-transform duration-300" />
                 </div>
               </div>
             </div>
@@ -2432,7 +2471,7 @@ export default function CustomerPortal({
               )}
 
               {/* MENU SECTION */}
-              <section id="bepviet-menu-section" className="space-y-3.5 pt-1">
+              <section id="bepviet-menu-section" className="space-y-3.5 pt-1 scroll-mt-36 md:scroll-mt-24">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <h2 className="text-lg font-extrabold text-[#123524] flex items-center gap-1.5 mr-1">
@@ -2484,7 +2523,7 @@ export default function CustomerPortal({
                       </select>
                     </div>
 
-                    <div className="relative flex-1 sm:w-56">
+                    <div className="relative flex-1 min-w-[180px] sm:w-56">
                       <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
@@ -2631,9 +2670,9 @@ export default function CustomerPortal({
         </div>
       </main>
 
-      {/* FLOATING QUICK CART BAR (Visible whenever cart has items & drawer is closed) */}
+      {/* FLOATING QUICK CART BAR (Desktop/tablet only; mobile uses sticky header cart button so nothing gets covered) */}
       {cart.length > 0 && !cartDrawerOpen && (
-        <div className="fixed bottom-5 right-5 z-40">
+        <div className="hidden sm:block fixed bottom-5 right-5 z-40">
           <button
             type="button"
             onClick={() => setCartDrawerOpen(true)}

@@ -173,7 +173,7 @@ export default function App() {
 
       {/* Global Toast Notification — Smooth slide-in with auto-dismiss progress bar */}
       {toast && (
-        <div key={toast.id} className="bv-toast-in fixed top-12 right-5 z-50 max-w-md">
+        <div key={toast.id} className="bv-toast-in fixed top-12 left-3 right-3 sm:left-auto sm:right-5 z-50 sm:max-w-md">
           <div
             className={`relative overflow-hidden px-4 py-3 rounded-2xl shadow-[0_14px_32px_-8px_rgba(0,0,0,0.28)] border flex items-center gap-2.5 text-xs font-bold backdrop-blur-md ${
               toast.type === 'error'

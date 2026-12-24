@@ -248,6 +248,20 @@ export default function OwnerPortal({
     }
   }, [activeTab]);
 
+  useEffect(() => {
+    const onEsc = (e) => {
+      if (e.key === 'Escape') {
+        if (editingEmp) setEditingEmp(null);
+        else if (editingDish) setEditingDish(null);
+        else if (editingBonus) setEditingBonus(null);
+        else if (confirmVoucher) setConfirmVoucher(null);
+        else if (confirmDeleteTable) setConfirmDeleteTable(null);
+      }
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [editingEmp, editingDish, editingBonus, confirmVoucher, confirmDeleteTable]);
+
   const handleUpdateTarget = async (e) => {
     e.preventDefault();
     if (!targetInput || Number(targetInput) <= 0 || !targetOrdersInput || Number(targetOrdersInput) <= 0 || !targetAovInput || Number(targetAovInput) <= 0) {
@@ -1172,10 +1186,10 @@ export default function OwnerPortal({
                 <button
                   type="button"
                   onClick={() => setFinanceSubTab('summary')}
-                  className={`inline-flex items-center px-3.5 py-1.5 rounded-xl font-bold transition-all cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center px-3.5 py-1.5 rounded-xl font-bold transition-colors duration-75 cursor-pointer whitespace-nowrap ${
                     financeSubTab === 'summary'
                       ? 'bg-[#0B5B33] text-white shadow-2xs'
-                      : 'text-[#3B5244] hover:bg-white'
+                      : 'text-[#284534] hover:bg-white'
                   }`}
                 >
                   Báo cáo Kết quả
@@ -1183,10 +1197,10 @@ export default function OwnerPortal({
                 <button
                   type="button"
                   onClick={() => setFinanceSubTab('expenses')}
-                  className={`inline-flex items-center px-3.5 py-1.5 rounded-xl font-bold transition-all cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center px-3.5 py-1.5 rounded-xl font-bold transition-colors duration-75 cursor-pointer whitespace-nowrap ${
                     financeSubTab === 'expenses'
                       ? 'bg-[#0B5B33] text-white shadow-2xs'
-                      : 'text-[#3B5244] hover:bg-white'
+                      : 'text-[#284534] hover:bg-white'
                   }`}
                 >
                   <span>Chi tiết phiếu chi</span>
@@ -1588,9 +1602,9 @@ export default function OwnerPortal({
                     />
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div>
-                      <label className="block font-bold text-[#486353] mb-1 text-[11px] truncate">Số đơn mục tiêu</label>
+                      <label className="block font-bold text-[#486353] mb-1 text-[11px]">Số đơn mục tiêu</label>
                       <FormattedNumberInput
                         value={targetOrdersInput}
                         onChange={setTargetOrdersInput}
@@ -1600,7 +1614,7 @@ export default function OwnerPortal({
                       />
                     </div>
                     <div>
-                      <label className="block font-bold text-[#486353] mb-1 text-[11px] truncate">Lợi nhuận (VNĐ)</label>
+                      <label className="block font-bold text-[#486353] mb-1 text-[11px]">Lợi nhuận (VNĐ)</label>
                       <FormattedNumberInput
                         value={targetProfitInput}
                         onChange={setTargetProfitInput}
@@ -1609,7 +1623,7 @@ export default function OwnerPortal({
                       />
                     </div>
                     <div>
-                      <label className="block font-bold text-[#486353] mb-1 text-[11px] truncate">Đơn TB / AOV</label>
+                      <label className="block font-bold text-[#486353] mb-1 text-[11px]">Đơn TB / AOV</label>
                       <FormattedNumberInput
                         value={targetAovInput}
                         onChange={setTargetAovInput}
@@ -2640,7 +2654,7 @@ export default function OwnerPortal({
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 text-xs">
                 {filteredTables.map((t) => {
                   const state = t.occupancy_state || 'Trống';
                   const st = getTableStyle(state);
@@ -2742,7 +2756,7 @@ export default function OwnerPortal({
         return (
           <div className="space-y-4">
             {/* 5 Balanced KPI Summary Cards: RFM Segments + Tổng số đơn + Tổng chi tiêu + Tổng điểm thưởng */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
               {(data?.rfmSummary || []).map((seg) => {
                 const active = rfmFilter === seg.rfm_segment;
                 return (
@@ -2911,7 +2925,7 @@ export default function OwnerPortal({
               {/* Voucher Limit Mode Toggle: By Expiry Date / By Quantity / Both */}
               <div className="p-3 rounded-2xl bg-[#FBF9F5] border border-[#E6E0D3] space-y-2.5">
                 <label className="block font-bold text-[#143623]">Hình thức giới hạn Voucher</label>
-                <div className="grid grid-cols-3 gap-1 bg-white p-1 rounded-xl border border-[#E4DDD0]">
+                <div className="flex flex-wrap sm:grid sm:grid-cols-3 gap-1 bg-white p-1 rounded-xl border border-[#E4DDD0]">
                   {[
                     { id: 'date', label: 'Theo ngày hết hạn' },
                     { id: 'quantity', label: 'Theo số lượng' },
@@ -2921,7 +2935,7 @@ export default function OwnerPortal({
                       key={opt.id}
                       type="button"
                       onClick={() => setNewVoucherLimitMode(opt.id)}
-                      className={`py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
+                      className={`flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold transition-colors duration-75 cursor-pointer whitespace-nowrap ${
                         newVoucherLimitMode === opt.id
                           ? 'bg-[#0B5B33] text-white shadow-2xs'
                           : 'text-[#4B6154] hover:bg-emerald-50'
@@ -3628,14 +3642,14 @@ export default function OwnerPortal({
               {/* Right Card: Editable Brand & Store Information */}
               <form
                 onSubmit={handleSaveStoreSettings}
-                className="lg:col-span-7 bv-card rounded-3xl p-5 flex flex-col justify-between gap-3.5 text-xs"
+                className="lg:col-span-7 min-w-0 bv-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 text-xs"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-extrabold text-[15px] text-[#123524]">Thông tin Thương hiệu & Quán ăn</h2>
                   <button
                     type="submit"
                     disabled={savingSettings}
-                    className="bv-btn-primary px-4 py-1.5 rounded-xl text-white font-extrabold whitespace-nowrap cursor-pointer disabled:opacity-60"
+                    className="bv-btn-primary px-4 py-1.5 rounded-xl text-white font-extrabold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                   >
                     {savingSettings ? 'Đang lưu...' : 'Lưu thông tin'}
                   </button>
@@ -3731,8 +3745,14 @@ export default function OwnerPortal({
 
       {/* MODAL: EDIT EMPLOYEE */}
       {editingEmp && (
-        <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bv-scale-in bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E6E0D3] space-y-4 text-xs">
+        <div
+          onClick={() => setEditingEmp(null)}
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bv-scale-in bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-[#E6E0D3] space-y-4 text-xs"
+          >
             <div className="flex items-center justify-between">
               <h3 className="font-extrabold text-base text-[#123524]">
                 {editingEmp.isNew ? 'Thêm nhân viên mới' : `Chỉnh sửa nhân sự: ${editingEmp.name}`}

@@ -104,6 +104,15 @@ export default function WeeklyShiftCalendar({
   const [submitting, setSubmitting] = useState(false);
   const [modalFeedback, setModalFeedback] = useState(null); // { type: 'success' | 'error', text: string }
 
+  useEffect(() => {
+    if (!selectedCell) return undefined;
+    const onEsc = (e) => {
+      if (e.key === 'Escape') setSelectedCell(null);
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [selectedCell]);
+
   const isHeadChef = employeeTitle === 'Bếp chính';
   const isSwapEligibleRole = isHeadChef || employeeTitle === 'Quản lý' || employeeTitle === 'Thu ngân';
   const weekStart = useMemo(() => getMondayIso(anchorDate), [anchorDate]);
@@ -473,21 +482,21 @@ export default function WeeklyShiftCalendar({
                               matchesFilter ? 'opacity-100' : 'opacity-30'
                             }`}
                           >
-                            {/* Full-Width Status Header Banner (Zero Overflow) */}
+                            {/* Full-Width Status Header Banner (Compact font so zero clipping at 360px) */}
                             {meta.isApproved ? (
-                              <div className="w-full py-0.5 px-1 rounded-md bg-[#0E6B3C] text-white text-[11px] font-extrabold text-center whitespace-nowrap">
+                              <div className="w-full py-0.5 px-1 rounded-md bg-[#0E6B3C] text-white text-[10px] font-extrabold text-center whitespace-nowrap tracking-tight">
                                 ✓ ĐK thành công
                               </div>
                             ) : meta.isPending ? (
-                              <div className="w-full py-0.5 px-1 rounded-md bg-amber-500 text-white text-[11px] font-extrabold text-center whitespace-nowrap">
+                              <div className="w-full py-0.5 px-1 rounded-md bg-amber-500 text-white text-[10px] font-extrabold text-center whitespace-nowrap tracking-tight">
                                 ⏳ Chờ duyệt
                               </div>
                             ) : meta.isSlotFull ? (
-                              <div className="w-full py-0.5 px-1 rounded-md bg-rose-600 text-white text-[11px] font-extrabold text-center whitespace-nowrap">
+                              <div className="w-full py-0.5 px-1 rounded-md bg-rose-600 text-white text-[10px] font-extrabold text-center whitespace-nowrap tracking-tight">
                                 ✕ Hết slot
                               </div>
                             ) : (
-                              <div className="w-full py-0.5 px-1 rounded-md bg-emerald-100 text-[#0B5B33] text-[11px] font-extrabold text-center whitespace-nowrap">
+                              <div className="w-full py-0.5 px-1 rounded-md bg-emerald-100 text-[#0B5B33] text-[10px] font-extrabold text-center whitespace-nowrap tracking-tight">
                                 + Đăng ký ca
                               </div>
                             )}
@@ -632,7 +641,7 @@ export default function WeeklyShiftCalendar({
           onClick={() => setSelectedCell(null)}
         >
           <div
-            className="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-[#E5DFD3] overflow-hidden bv-scale-in"
+            className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E5DFD3] bv-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}

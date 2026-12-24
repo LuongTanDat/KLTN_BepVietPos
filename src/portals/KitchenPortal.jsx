@@ -239,8 +239,8 @@ export default function KitchenPortal({
         key={order.id}
         className="bv-card bv-card-hover rounded-2xl p-3.5 space-y-2 text-xs"
       >
-        <div className="flex items-center justify-between gap-1.5">
-          <span className="font-extrabold text-[13px] text-[#123524] truncate">#{order.id}</span>
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          <span className="font-extrabold text-[12.5px] text-[#123524] whitespace-nowrap">#{order.id}</span>
           <span
             className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold whitespace-nowrap shrink-0 ${
               stage === 'new'
@@ -429,11 +429,11 @@ export default function KitchenPortal({
     >
       {/* Clean Single-Row Kitchen Profile Switcher */}
       <div className="mb-4 px-3.5 py-2.5 rounded-2xl bv-card flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#0E6B3C] to-[#0B5B33] text-white font-bold whitespace-nowrap shadow-2xs">
             {activeProfile.title}: {activeProfile.name}
           </span>
-          <span className="text-gray-600 whitespace-nowrap">
+          <span className="text-gray-600">
             Quy tắc: <strong>{activeProfile.shift_rule}</strong>
           </span>
         </div>

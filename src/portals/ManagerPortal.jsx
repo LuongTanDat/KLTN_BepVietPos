@@ -215,6 +215,17 @@ export default function ManagerPortal({
     }
   };
 
+  useEffect(() => {
+    const onEsc = (e) => {
+      if (e.key === 'Escape') {
+        if (editingShift) setEditingShift(null);
+        else if (editingDish) setEditingDish(null);
+      }
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [editingShift, editingDish]);
+
   const openEditDish = (dish = null) => {
     if (dish) {
       setEditingDish(dish);
@@ -1764,8 +1775,8 @@ export default function ManagerPortal({
 
       {/* TAB: PURCHASING */}
       {activeTab === 'purchasing' && (
-        <div className="grid lg:grid-cols-12 gap-5 items-start">
-          <div className="lg:col-span-6 bv-card rounded-3xl p-5 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div className="lg:col-span-6 min-w-0 bv-card rounded-3xl p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-extrabold text-sm text-[#123524]">Tạo phiếu đặt thực phẩm / Nhập kho</h2>
               <button
@@ -1778,8 +1789,8 @@ export default function ManagerPortal({
             </div>
 
             <form onSubmit={handleSubmitPO} className="space-y-3 text-xs">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="min-w-0">
                   <label className="block font-semibold mb-1">Nhà cung cấp</label>
                   <select
                     value={poSupplierId}
@@ -1787,7 +1798,7 @@ export default function ManagerPortal({
                       setPoSupplierId(e.target.value);
                       setPoItems([]);
                     }}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-300 font-bold"
+                    className="w-full max-w-full px-3 py-2 rounded-xl border border-gray-300 font-bold"
                   >
                     {suppliers.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -1796,16 +1807,16 @@ export default function ManagerPortal({
                     ))}
                   </select>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="block font-semibold mb-1">Thanh toán</label>
-                  <select value={poMethod} onChange={(e) => setPoMethod(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-gray-300">
+                  <select value={poMethod} onChange={(e) => setPoMethod(e.target.value)} className="w-full max-w-full px-3 py-2 rounded-xl border border-gray-300">
                     <option value="Chuyển khoản">Chuyển khoản</option>
                     <option value="Tiền mặt">Tiền mặt</option>
                   </select>
                 </div>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label className="block font-semibold mb-1">Chọn thêm nguyên liệu</label>
                 <select
                   onChange={(e) => {
@@ -1819,7 +1830,7 @@ export default function ManagerPortal({
                     e.target.value = '';
                   }}
                   defaultValue=""
-                  className="w-full px-3 py-2 rounded-xl border border-gray-300"
+                  className="w-full max-w-full px-3 py-2 rounded-xl border border-gray-300"
                 >
                   <option value="">-- Nhấn để chọn thêm nguyên liệu --</option>
                   {ingredients
@@ -1875,7 +1886,7 @@ export default function ManagerPortal({
             </form>
           </div>
 
-          <div className="lg:col-span-6 bv-card rounded-3xl p-5">
+          <div className="lg:col-span-6 min-w-0 bv-card rounded-3xl p-4 sm:p-5">
             <h2 className="font-extrabold text-sm text-[#123524] mb-3">Lịch sử Phiếu nhập kho</h2>
             <div className="space-y-2.5 max-h-[460px] overflow-y-auto text-xs">
               {(data?.purchaseOrders || []).map((po) => (

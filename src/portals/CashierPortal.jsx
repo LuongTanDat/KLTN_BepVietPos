@@ -281,7 +281,7 @@ export default function CashierPortal({
               <Scale className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-semibold text-[#486353] truncate">Chênh lệch chốt ca gần nhất</div>
+              <div className="text-xs font-semibold text-[#486353] leading-snug">Chênh lệch chốt ca gần nhất</div>
               <div className="text-lg xl:text-xl font-extrabold text-[#0B5B33] whitespace-nowrap tabular-nums">
                 {formatVND(kpis.lastDiscrepancy)}
               </div>
@@ -666,8 +666,8 @@ export default function CashierPortal({
             </div>
           </div>
 
-          <div className="grid md:grid-cols-12 gap-5 items-start">
-            <div className="md:col-span-4 bv-card rounded-3xl p-5 space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            <div className="md:col-span-4 min-w-0 bv-card rounded-3xl p-4 sm:p-5 space-y-3">
               <h2 className="font-extrabold text-base text-[#123524]">Tạo phiếu Thu / Chi mới</h2>
               <div className="flex flex-wrap gap-1.5">
                 {[
@@ -732,7 +732,7 @@ export default function CashierPortal({
             </form>
           </div>
 
-          <div className="md:col-span-8 bv-card rounded-3xl p-5">
+          <div className="md:col-span-8 min-w-0 bv-card rounded-3xl p-4 sm:p-5">
             <h2 className="font-extrabold text-base text-[#123524] mb-3">Sổ thu chi gần đây</h2>
             <div className="overflow-x-auto max-h-[500px] pr-1.5">
               <table className="w-full text-xs">
@@ -837,7 +837,7 @@ export default function CashierPortal({
 
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
               {/* Left 5/12: Live Shift Closing Form */}
-              <div className="xl:col-span-5 bv-card rounded-3xl p-5">
+              <div className="xl:col-span-5 min-w-0 bv-card rounded-3xl p-4 sm:p-5">
                 <form onSubmit={handleCloseShift} className="space-y-3.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <h2 className="font-extrabold text-base text-[#123524] flex items-center gap-2">
@@ -939,7 +939,7 @@ export default function CashierPortal({
               </div>
 
               {/* Right 7/12: Shift Closing Audit Log with Shift Filter */}
-              <div className="xl:col-span-7 bv-card rounded-3xl p-5 space-y-3">
+              <div className="xl:col-span-7 min-w-0 bv-card rounded-3xl p-4 sm:p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 className="font-extrabold text-base text-[#123524]">Biên bản chốt ca & bàn giao két</h2>

@@ -722,18 +722,18 @@ export default function StaffPortal({
                     </select>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                     <input
                       type="text"
                       value={posCustomerId}
                       onChange={(e) => setPosCustomerId(e.target.value)}
                       placeholder="Mã KH (KH001)"
-                      className="px-2.5 py-1.5 rounded-xl border border-gray-200"
+                      className="min-w-0 px-2.5 py-1.5 rounded-xl border border-gray-200"
                     />
                     <select
                       value={posVoucher}
                       onChange={(e) => setPosVoucher(e.target.value)}
-                      className="px-2 py-1.5 rounded-xl border border-gray-200"
+                      className="min-w-0 px-2 py-1.5 rounded-xl border border-gray-200"
                     >
                       <option value="">Voucher</option>
                       {vouchers.map((v) => (
@@ -745,8 +745,8 @@ export default function StaffPortal({
                     <FormattedNumberInput
                       value={posPoints}
                       onChange={(n) => setPosPoints(n)}
-                      placeholder="Điểm cũ (VD: 15.000)"
-                      className="px-2.5 py-1.5 rounded-xl border border-gray-200 font-bold tabular-nums focus:outline-none focus:border-[#0E6B3C]"
+                      placeholder="Điểm cũ"
+                      className="min-w-0 px-2.5 py-1.5 rounded-xl border border-gray-200 font-bold tabular-nums focus:outline-none focus:border-[#0E6B3C]"
                     />
                   </div>
 
@@ -853,7 +853,8 @@ export default function StaffPortal({
                   Đăng ký ca →
                 </button>
               </div>
-              <div className="grid grid-cols-7 gap-1.5 text-center text-xs">
+              <div className="overflow-x-auto pb-1">
+              <div className="grid grid-cols-7 gap-1.5 text-center text-xs min-w-[390px]">
                 {['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'].map((dt, idx) => {
                   const labels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
                   const assigned = (data?.weekSchedule || []).filter((s) => s.date === dt);
@@ -878,6 +879,7 @@ export default function StaffPortal({
                     </div>
                   );
                 })}
+              </div>
               </div>
             </div>
 
@@ -1134,7 +1136,7 @@ export default function StaffPortal({
 
       {/* TAB: PERSONAL HISTORY */}
       {activeTab === 'history' && (
-        <div className="bv-card rounded-3xl p-5">
+        <div className="bv-card rounded-3xl p-4 sm:p-5 min-w-0">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>

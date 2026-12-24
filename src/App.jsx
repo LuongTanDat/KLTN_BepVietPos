@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, AlertCircle } from 'lucide-react';
+import { CheckCircle2, AlertCircle, X } from 'lucide-react';
 import { DemoRoleTopBar, LoginModal, parseStoreInfo, StoreInfoContext } from './components/SharedUI';
 import { apiGet, apiPatch, apiPost } from './lib/api';
 import CustomerPortal from './portals/CustomerPortal';
@@ -171,11 +171,11 @@ export default function App() {
         <ActivePortalComponent {...sharedProps} />
       </div>
 
-      {/* Global Toast Notification — Smooth slide-in with auto-dismiss progress bar */}
+      {/* Global Toast Notification — Bottom-anchored so it NEVER covers top RoleShell header controls */}
       {toast && (
-        <div key={toast.id} className="bv-toast-in fixed top-12 left-3 right-3 sm:left-auto sm:right-5 z-50 sm:max-w-md">
+        <div key={toast.id} className="bv-toast-in fixed bottom-16 md:bottom-5 left-3 right-3 sm:left-auto sm:right-5 z-50 sm:max-w-md">
           <div
-            className={`relative overflow-hidden px-4 py-3 rounded-2xl shadow-[0_14px_32px_-8px_rgba(0,0,0,0.28)] border flex items-center gap-2.5 text-xs font-bold backdrop-blur-md ${
+            className={`relative overflow-hidden px-3.5 py-2.5 rounded-2xl shadow-[0_14px_32px_-8px_rgba(0,0,0,0.28)] border flex items-center gap-2.5 text-xs font-bold backdrop-blur-md ${
               toast.type === 'error'
                 ? 'bg-red-600/95 text-white border-red-400/60'
                 : 'bg-[#094D2B]/95 text-white border-emerald-400/40'
@@ -186,7 +186,15 @@ export default function App() {
             ) : (
               <CheckCircle2 className="w-4 h-4 shrink-0 text-amber-300" />
             )}
-            <span>{toast.message}</span>
+            <span className="flex-1 min-w-0 leading-snug">{toast.message}</span>
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              aria-label="Đóng thông báo"
+              className="p-0.5 rounded-full hover:bg-white/15 text-white/80 hover:text-white shrink-0 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
             <span
               className={`bv-toast-bar absolute bottom-0 left-0 h-0.5 ${
                 toast.type === 'error' ? 'bg-red-200/80' : 'bg-amber-300/90'

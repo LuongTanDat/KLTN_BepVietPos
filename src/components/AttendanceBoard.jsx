@@ -256,18 +256,18 @@ export default function AttendanceBoard({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center text-xs">
-            <div className="md:col-span-3">
+            <div className="md:col-span-4 min-w-0">
               <select
                 value={selectedShift}
                 disabled={!!activeLog}
                 onChange={(e) => setSelectedShift(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#D4DDD7] bg-white font-bold text-[#143623] disabled:opacity-60"
+                className="w-full px-2.5 py-2.5 rounded-xl border border-[#D4DDD7] bg-white font-bold text-[#143623] disabled:opacity-60"
               >
                 <option value="Sáng">Ca Sáng (07:00 – 15:00)</option>
                 <option value="Tối">Ca Tối (15:00 – 23:00)</option>
               </select>
             </div>
-            <div className="md:col-span-6">
+            <div className="md:col-span-4 min-w-0">
               <input
                 type="text"
                 value={noteInput}
@@ -280,15 +280,15 @@ export default function AttendanceBoard({
                 className="w-full px-3 py-2.5 rounded-xl border border-[#D4DDD7] bg-white text-[#143623] focus:outline-none focus:border-[#0E6B3C]"
               />
             </div>
-            <div className="md:col-span-3">
+            <div className="md:col-span-4 min-w-0">
               {activeLog ? (
                 <button
                   type="button"
                   disabled={busy}
                   onClick={() => handleCheckOut(activeLog)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer transition-all active:scale-97 disabled:opacity-60"
+                  className="w-full py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer transition-all active:scale-97 disabled:opacity-60"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <LogOut className="w-4 h-4 shrink-0" />
                   <span>{busy ? 'Đang xử lý...' : 'Check-out Tan ca'}</span>
                 </button>
               ) : (
@@ -296,9 +296,9 @@ export default function AttendanceBoard({
                   type="button"
                   disabled={busy}
                   onClick={handleCheckIn}
-                  className="bv-btn-primary w-full py-2.5 px-4 rounded-xl text-white font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+                  className="bv-btn-primary w-full py-2.5 px-3 rounded-xl text-white font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-60"
                 >
-                  <LogIn className="w-4 h-4" />
+                  <LogIn className="w-4 h-4 shrink-0" />
                   <span>{busy ? 'Đang xử lý...' : 'Check-in Vào ca'}</span>
                 </button>
               )}

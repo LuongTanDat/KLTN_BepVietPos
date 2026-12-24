@@ -178,23 +178,55 @@ export function DishImageUploader({ value, onChange, showToast }) {
 }
 
 export function InfoHelpTip({ text, align = 'left', placement = 'bottom' }) {
+  const [open, setOpen] = useState(false);
+  const tipRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDocClick = (e) => {
+      if (tipRef.current && !tipRef.current.contains(e.target)) setOpen(false);
+    };
+    const onEsc = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onDocClick);
+    window.addEventListener('keydown', onEsc);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      window.removeEventListener('keydown', onEsc);
+    };
+  }, [open]);
+
   if (!text) return null;
   return (
-    <span className="relative inline-flex items-center group/tip align-middle">
+    <span ref={tipRef} className="relative inline-flex items-center group/tip align-middle">
       <button
         type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((v) => !v);
+        }}
         aria-label={typeof text === 'string' ? text : 'Thông tin giải thích'}
-        className="w-4.5 h-4.5 rounded-full bg-emerald-50 hover:bg-[#0E6B3C] text-[#0E6B3C] hover:text-white border border-emerald-200 hover:border-[#0E6B3C] inline-flex items-center justify-center text-[10.5px] font-extrabold leading-none transition-all duration-150 cursor-help focus:outline-none focus:ring-2 focus:ring-[#0E6B3C]/30 shrink-0"
+        aria-expanded={open}
+        className={`w-4.5 h-4.5 rounded-full border inline-flex items-center justify-center text-[10.5px] font-extrabold leading-none transition-colors duration-150 cursor-help focus:outline-none focus:ring-2 focus:ring-[#0E6B3C]/30 shrink-0 ${
+          open
+            ? 'bg-[#0E6B3C] text-white border-[#0E6B3C]'
+            : 'bg-emerald-50 hover:bg-[#0E6B3C] text-[#0E6B3C] hover:text-white border-emerald-200 hover:border-[#0E6B3C]'
+        }`}
       >
         ?
       </button>
       <span
         role="tooltip"
-        className={`pointer-events-none opacity-0 invisible group-hover/tip:opacity-100 group-hover/tip:visible group-focus-within/tip:opacity-100 group-focus-within/tip:visible transition-all duration-150 absolute z-50 w-72 sm:w-80 px-3.5 py-2.5 rounded-2xl bg-[#0B3B22] text-emerald-50 text-[12px] font-medium leading-relaxed shadow-[0_14px_32px_-8px_rgba(6,38,21,0.45)] border border-emerald-400/25 whitespace-pre-line text-left ${
+        className={`transition-opacity duration-150 fixed sm:absolute left-3 right-3 sm:left-auto sm:right-auto top-[100px] sm:top-auto z-50 sm:w-72 md:w-80 max-w-[calc(100vw-24px)] px-3.5 py-2.5 rounded-2xl bg-[#0B3B22] text-emerald-50 text-[12px] font-medium leading-relaxed shadow-[0_14px_32px_-8px_rgba(6,38,21,0.45)] border border-emerald-400/25 whitespace-pre-line text-left ${
+          open
+            ? 'opacity-100 visible pointer-events-auto'
+            : 'pointer-events-none opacity-0 invisible sm:group-hover/tip:opacity-100 sm:group-hover/tip:visible'
+        } ${
           placement === 'top'
-            ? 'bottom-full mb-2 -translate-y-1 group-hover/tip:translate-y-0 group-focus-within/tip:translate-y-0'
-            : 'top-full mt-2 translate-y-1 group-hover/tip:translate-y-0 group-focus-within/tip:translate-y-0'
-        } ${align === 'right' ? 'right-0' : 'left-0'}`}
+            ? 'sm:bottom-full sm:mb-2'
+            : 'sm:top-full sm:mt-2'
+        } ${align === 'right' ? 'sm:right-0' : 'sm:left-0'}`}
       >
         {text}
       </span>
@@ -453,7 +485,14 @@ export function RoleShell({
   const compactSearchRef = useRef(null);
   const datePickerRef = useRef(null);
   const profileMenuRef = useRef(null);
+  const notifMenuRef = useRef(null);
+  const roleMenuRef = useRef(null);
   const unreadCount = notifications.filter((n) => n.status === 'Chưa đọc').length;
+
+  // Always close mobile/tablet sidebar drawer whenever tab changes
+  useEffect(() => {
+    setMobileSidebarOpen(false);
+  }, [activeTab]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -475,6 +514,12 @@ export function RoleShell({
       }
       if (profileMenuRef.current && !profileMenuRef.current.contains(e.target)) {
         setShowProfileMenu(false);
+      }
+      if (notifMenuRef.current && !notifMenuRef.current.contains(e.target)) {
+        setShowNotif(false);
+      }
+      if (roleMenuRef.current && !roleMenuRef.current.contains(e.target)) {
+        setShowRoleMenu(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -516,10 +561,10 @@ export function RoleShell({
         />
       )}
 
-      {/* Crisp High-Contrast Frosted-Mint Glass Sidebar — Sleek 212px Pinned Flush Top (36px) to Bottom (0), Responsive Slide-Over below 1024px */}
+      {/* Crisp Opaque Mobile Drawer / Frosted-Mint Desktop Sidebar — Explicit hidden/flex toggle guarantees instant close */}
       <aside
-        className={`fixed top-[36px] bottom-0 left-0 w-[212px] z-35 bv-sidebar text-[#143623] flex flex-col justify-between overflow-x-hidden overflow-y-auto no-scrollbar border-r border-[#CFE0D5] transition-transform duration-200 ${
-          mobileSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
+        className={`fixed top-[36px] bottom-0 left-0 w-[212px] z-40 bv-sidebar text-[#143623] flex-col justify-between overflow-x-hidden overflow-y-auto no-scrollbar border-r border-[#CFE0D5] ${
+          mobileSidebarOpen ? 'flex shadow-2xl bv-fade-in' : 'hidden lg:flex'
         }`}
       >
         <div>
@@ -546,9 +591,9 @@ export function RoleShell({
                     onTabChange(item.id);
                     setMobileSidebarOpen(false);
                   }}
-                  className={`group relative w-full flex items-center justify-between gap-1.5 px-2.5 py-[8px] rounded-xl text-[12.5px] transition-all duration-200 cursor-pointer active:scale-[0.98] ${
+                  className={`group relative w-full flex items-center justify-between gap-1.5 px-2.5 py-[8px] rounded-xl text-[12.5px] transition-transform duration-150 cursor-pointer active:scale-[0.98] ${
                     active
-                      ? 'bg-gradient-to-r from-[#0E6B3C] to-[#0A522E] text-white font-bold shadow-[0_6px_16px_-4px_rgba(11,91,51,0.45)]'
+                      ? 'bg-[#0B5B33] bg-gradient-to-r from-[#0E6B3C] to-[#0A522E] text-white font-bold shadow-[0_6px_16px_-4px_rgba(11,91,51,0.45)]'
                       : 'text-[#183E2A] hover:bg-[#0E6B3C]/10 hover:text-[#083B21] font-semibold'
                   }`}
                 >
@@ -739,7 +784,7 @@ export function RoleShell({
                 </button>
 
                 {showProfileMenu && (
-                  <div className="bv-scale-in absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-[#E5DFD3] z-50 overflow-hidden">
+                  <div className="bv-scale-in fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[96px] sm:top-auto sm:mt-2 sm:w-64 bg-white rounded-2xl shadow-2xl border border-[#E5DFD3] z-50 overflow-hidden">
                     <div className="px-3.5 py-2 bg-[#F6FBF8] border-b border-[#E5DFD3] text-[11px] font-bold uppercase tracking-wider text-[#0B5B33]">
                       Chọn hồ sơ trực ca
                     </div>
@@ -817,7 +862,7 @@ export function RoleShell({
                 </button>
 
                 {showDatePicker && (
-                  <div className="bv-scale-in absolute right-0 mt-2 w-[332px] bg-white rounded-2xl shadow-2xl border border-[#DFD8CA] z-50 overflow-hidden">
+                  <div className="bv-scale-in fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[96px] sm:top-auto sm:mt-2 sm:w-[332px] bg-white rounded-2xl shadow-2xl border border-[#DFD8CA] z-50 overflow-hidden">
                     <div className="px-4 py-2.5 bg-[#F4FAF6] border-b border-[#E5DFD3] flex items-center justify-between gap-2">
                       <span className="font-extrabold text-xs text-[#0B5B33]">
                         Chọn khoảng ngày có dữ liệu
@@ -921,7 +966,7 @@ export function RoleShell({
               </div>
             )}
 
-            <div className="relative">
+            <div ref={notifMenuRef} className="relative">
               <button
                 onClick={() => {
                   setShowNotif((v) => !v);
@@ -929,6 +974,7 @@ export function RoleShell({
                   setShowDatePicker(false);
                   setShowRoleMenu(false);
                 }}
+                aria-label="Thông báo"
                 className="relative p-1.5 rounded-full bg-white border border-[#E3DDD2] hover:bg-emerald-50 hover:border-emerald-300 text-[#233D2D] cursor-pointer transition-all duration-200 active:scale-95 shadow-2xs"
               >
                 <Bell className="w-4 h-4" />
@@ -940,7 +986,7 @@ export function RoleShell({
               </button>
 
               {showNotif && (
-                <div className="bv-scale-in absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-[#E5DFD3] z-50 overflow-hidden">
+                <div className="bv-scale-in fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[96px] sm:top-auto sm:mt-2 sm:w-80 bg-white rounded-2xl shadow-2xl border border-[#E5DFD3] z-50 overflow-hidden">
                   <div className="px-4 py-2.5 bg-[#F6FBF8] border-b border-[#E5DFD3] flex items-center justify-between">
                     <span className="font-bold text-xs text-[#0B5B33]">{tKey(lang, 'notifications')}</span>
                     <button
@@ -972,7 +1018,7 @@ export function RoleShell({
               )}
             </div>
 
-            <div className="relative">
+            <div ref={roleMenuRef} className="relative">
               <button
                 type="button"
                 onClick={() => {
@@ -990,7 +1036,7 @@ export function RoleShell({
                 className="flex items-center justify-center gap-1.5 @[880px]:gap-2 bv-btn-primary text-white rounded-full p-1 @[640px]:pl-1.5 @[640px]:pr-2.5 @[880px]:pr-3 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#FDE68A] to-[#F59E0B] text-[#094928] font-extrabold flex items-center justify-center shrink-0 shadow-xs">
-                  {(session?.account?.role_name || 'B')[0]}
+                  {(session?.activeProfile?.title || session?.account?.role_name || 'B')[0]}
                 </span>
                 <span className="hidden @[640px]:inline @[880px]:hidden max-w-[125px] truncate">
                   {session?.activeProfile?.name || session?.account?.role_name || 'Tài khoản'}
@@ -1004,7 +1050,7 @@ export function RoleShell({
               </button>
 
               {showRoleMenu && (
-                <div className="bv-scale-in absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-[#E5DFD3] z-50 overflow-hidden">
+                <div className="bv-scale-in fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[96px] sm:top-auto sm:mt-2 sm:w-72 bg-white rounded-2xl shadow-2xl border border-[#E5DFD3] z-50 overflow-hidden">
                   <div className="px-4 py-2.5 bg-[#F6FBF8] border-b border-[#E5DFD3] text-[11px] font-bold uppercase tracking-wider text-[#0B5B33]">
                     {tKey(lang, 'roleSwitchHeader')}
                   </div>
@@ -1101,13 +1147,13 @@ export function RoleShell({
         )}
 
         {/* Smoothly Animated Page Header & Content per Tab */}
-        <div key={activeTab} className="bv-animate-in flex-1 flex flex-col">
-          <div className="px-3.5 sm:px-5 pt-2.5 pb-0.5 flex items-center gap-2">
+        <div key={activeTab} className="bv-animate-in flex-1 flex flex-col min-w-0">
+          <div className="px-3.5 sm:px-5 pt-2.5 pb-0.5 flex items-center gap-2 min-w-0">
             <h1 className="text-[15.5px] sm:text-lg xl:text-[19px] font-extrabold text-[#123524] tracking-tight leading-snug">{roleTitle}</h1>
             <InfoHelpTip text={roleSubtitle} />
           </div>
 
-          <main className="px-3.5 sm:px-5 py-2.5 pb-4 flex-1">{children}</main>
+          <main className="px-3.5 sm:px-5 py-2.5 pb-4 flex-1 min-w-0">{children}</main>
         </div>
       </div>
     </div>
@@ -1120,6 +1166,15 @@ export function LoginModal({ open, onClose, onLoginSubmit, currentAccount }) {
   const [password, setPassword] = useState('123');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onEsc = (e) => {
+      if (e.key === 'Escape') onClose && onClose();
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -1153,8 +1208,14 @@ export function LoginModal({ open, onClose, onLoginSubmit, currentAccount }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
-      <div className="bv-scale-in bg-[#072316] text-white rounded-2xl sm:rounded-3xl max-w-[calc(100vw-20px)] sm:max-w-4xl w-full shadow-[0_24px_64px_-12px_rgba(0,0,0,0.65)] border border-emerald-400/30 overflow-x-hidden max-h-[90vh] overflow-y-auto">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bv-scale-in bg-[#072316] text-white rounded-2xl sm:rounded-3xl max-w-[calc(100vw-20px)] sm:max-w-4xl w-full shadow-[0_24px_64px_-12px_rgba(0,0,0,0.65)] border border-emerald-400/30 overflow-x-hidden max-h-[90vh] overflow-y-auto"
+      >
         <div className="px-4 sm:px-6 py-3 sm:py-3.5 bg-gradient-to-r from-[#0C6136] to-[#083A21] border-b border-emerald-400/20 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <BrandLogo light size="xs" />
@@ -1277,12 +1338,26 @@ export function LoginModal({ open, onClose, onLoginSubmit, currentAccount }) {
 
 export function ReceiptModal({ order, onClose }) {
   const store = useStoreInfo();
+  useEffect(() => {
+    if (!order) return undefined;
+    const onEsc = (e) => {
+      if (e.key === 'Escape') onClose && onClose();
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [order, onClose]);
   if (!order) return null;
   const isQR = order.payment_method && order.payment_method !== 'Tiền mặt';
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bv-scale-in bg-white rounded-3xl max-w-md w-full shadow-2xl border border-[#E6E0D4] overflow-hidden">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bv-scale-in bg-white rounded-3xl max-w-md w-full shadow-2xl border border-[#E6E0D4] overflow-hidden"
+      >
         <div className="px-5 py-3 bg-gradient-to-r from-[#0D6137] to-[#084124] text-white flex items-center justify-between">
           <span className="font-bold text-sm flex items-center gap-2">
             <Printer className="w-4 h-4" />

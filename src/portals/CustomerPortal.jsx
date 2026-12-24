@@ -834,18 +834,18 @@ export default function CustomerPortal({
     <div className="min-h-[calc(100vh-36px)] bg-[#FBF8F3] text-[#1A2E22] flex flex-col">
       {/* Crisp Responsive Sticky Header — Translucent Emerald Glassmorphism with Drop Shadow */}
       <header className="sticky top-[36px] z-30 bg-gradient-to-r from-[#095931]/78 via-[#107B45]/74 to-[#0B6237]/78 backdrop-blur-xl backdrop-saturate-150 border-t border-emerald-300/20 border-b border-emerald-200/35 shadow-[0_12px_32px_-6px_rgba(6,52,28,0.42),0_4px_14px_-2px_rgba(16,122,69,0.28)]">
-        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-4 lg:px-5 h-12 md:h-15 lg:h-16 flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-3">
+        <div className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-5 h-12 md:h-15 lg:h-16 flex items-center justify-between gap-1 sm:gap-2 lg:gap-3">
           <div className="flex items-center shrink-0 min-w-0">
             <button
               onClick={() => {
                 setNavTab('home');
                 window.scrollTo({ top: 0, behavior: 'instant' });
               }}
-              className="flex items-center gap-1.5 px-0.5 py-1 rounded-xl hover:opacity-95 hover:-translate-y-0.5 active:scale-97 transition-all duration-200 cursor-pointer shrink-0 focus:outline-none"
+              className="flex items-center gap-1 sm:gap-1.5 px-0.5 py-1 rounded-xl hover:opacity-95 hover:-translate-y-0.5 active:scale-97 transition-all duration-200 cursor-pointer shrink-0 focus:outline-none"
             >
-              <span className="md:hidden inline-flex items-center gap-1.5">
+              <span className="md:hidden inline-flex items-center gap-1">
                 <BrandLogo light size="xs" compact />
-                <span className="text-[13.5px] font-extrabold text-white tracking-tight whitespace-nowrap">
+                <span className="text-[12.5px] sm:text-[13.5px] font-extrabold text-white tracking-tight whitespace-nowrap">
                   {storeInfo.brandName}
                 </span>
               </span>
@@ -888,19 +888,19 @@ export default function CustomerPortal({
             })}
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             {/* Member Loyalty Dropdown — Houses Full Thành viên Card + Switcher */}
             <div ref={memberMenuRef} className="relative">
               <button
                 type="button"
                 onClick={() => setShowMemberMenu((v) => !v)}
-                className={`flex items-center gap-1 sm:gap-1.5 h-8 md:h-auto rounded-full px-2 sm:px-2.5 xl:px-3 md:py-1.5 text-[11px] sm:text-[11.5px] lg:text-xs font-semibold transition-all cursor-pointer border backdrop-blur-md shadow-[0_3px_10px_-3px_rgba(4,35,20,0.28)] ${
+                className={`flex items-center gap-1 sm:gap-1.5 h-8 md:h-auto rounded-full px-1.5 sm:px-2.5 xl:px-3 md:py-1.5 text-[10.5px] sm:text-[11.5px] lg:text-xs font-semibold transition-all cursor-pointer border backdrop-blur-md shadow-[0_3px_10px_-3px_rgba(4,35,20,0.28)] ${
                   showMemberMenu
                     ? 'bg-white/26 border-amber-300/70 text-white'
                     : 'bg-white/15 hover:bg-white/24 border-white/28 text-white'
                 }`}
               >
-                <User className="w-3.5 h-3.5 text-emerald-200 shrink-0" />
+                <User className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-200 shrink-0" />
                 <span className="whitespace-nowrap tabular-nums">
                   {activeCustomerId ? (
                     <>
@@ -922,7 +922,7 @@ export default function CustomerPortal({
               </button>
 
               {showMemberMenu && (
-                <div className="bv-scale-in absolute right-0 mt-2.5 w-[min(360px,calc(100vw-24px))] bg-white rounded-3xl shadow-2xl border border-[#DFD8CA] p-3 z-50 space-y-3">
+                <div className="bv-scale-in fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[90px] sm:top-auto sm:mt-2.5 sm:w-[360px] max-h-[calc(100vh-110px)] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-[#DFD8CA] p-3 z-50 space-y-3">
                   {/* Sleek Emerald Member Loyalty Card inside Dropdown */}
                   <div className="bv-member-card relative rounded-2xl text-white p-4 flex flex-col justify-between gap-2.5">
                     <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
@@ -968,7 +968,7 @@ export default function CustomerPortal({
                             </button>
 
                             {showPointRules && (
-                              <div className="bv-scale-in absolute -left-[86px] top-full mt-2 w-[294px] rounded-2xl bg-[#0B3D24] text-white border border-emerald-400/35 shadow-[0_14px_34px_-6px_rgba(4,35,20,0.55)] p-3 z-50 text-left">
+                              <div className="bv-scale-in fixed sm:absolute left-5 right-5 sm:left-auto sm:-left-[86px] top-[190px] sm:top-full sm:mt-2 sm:w-[294px] rounded-2xl bg-[#0B3D24] text-white border border-emerald-400/35 shadow-[0_14px_34px_-6px_rgba(4,35,20,0.55)] p-3 z-50 text-left">
                                 <div className="text-[11.5px] font-extrabold text-amber-300 mb-2 pb-1.5 border-b border-white/15 flex items-center gap-1.5">
                                   <Star className="w-3.5 h-3.5 text-amber-300 fill-amber-300 shrink-0" />
                                   <span>{lang === 'en' ? 'How to Earn & Redeem Points' : 'Cách tích & sử dụng điểm'}</span>
@@ -1111,9 +1111,9 @@ export default function CustomerPortal({
             {/* Login Modal Button */}
             <button
               onClick={onOpenLogin}
-              className="flex items-center gap-1 lg:gap-1.5 h-8 md:h-auto px-2.5 lg:px-3.5 md:py-1.5 rounded-full bg-white/95 hover:bg-white text-[#094D2B] border border-white/60 text-[11px] md:text-[11.5px] lg:text-xs font-extrabold whitespace-nowrap cursor-pointer shadow-[0_4px_14px_-2px_rgba(4,35,20,0.32)] hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
+              className="flex items-center gap-1 lg:gap-1.5 h-8 md:h-auto px-2 sm:px-2.5 lg:px-3.5 md:py-1.5 rounded-full bg-white/95 hover:bg-white text-[#094D2B] border border-white/60 text-[10.5px] sm:text-[11px] md:text-[11.5px] lg:text-xs font-extrabold whitespace-nowrap cursor-pointer shadow-[0_4px_14px_-2px_rgba(4,35,20,0.32)] hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
             >
-              <LogIn className="w-3.5 h-3.5 shrink-0" />
+              <LogIn className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
               <span>{tKey(lang, 'login')}</span>
             </button>
           </div>
@@ -3033,7 +3033,7 @@ export default function CustomerPortal({
         <div className="pointer-events-none absolute -top-24 -left-16 w-72 h-72 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl" />
 
-        <div className="relative max-w-[1360px] mx-auto px-5 lg:px-6 pt-10 pb-20 md:pb-10">
+        <div className="relative max-w-[1360px] mx-auto px-5 lg:px-6 pt-10 pb-20 md:pb-20">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
             {/* Column 1: Brand Identity & Story */}
             <div className="lg:col-span-4 space-y-3.5">
@@ -3333,8 +3333,14 @@ export default function CustomerPortal({
 
       {/* Dish Detail & Recipe Modal */}
       {selectedDishModal && (
-        <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bv-scale-in bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#E5DFD2]">
+        <div
+          onClick={() => setSelectedDishModal(null)}
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bv-scale-in bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E5DFD2]"
+          >
             <div className="relative h-52">
               <img src={selectedDishModal.image_url} alt={selectedDishModal.name} className="w-full h-full object-cover" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 to-transparent" />
@@ -3786,8 +3792,14 @@ export default function CustomerPortal({
 
       {/* Call Staff Support Modal */}
       {showCallModal && (
-        <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bv-scale-in bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-[#E5DFD2] space-y-3.5">
+        <div
+          onClick={() => setShowCallModal(false)}
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bv-scale-in bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-[#E5DFD2] space-y-3.5"
+          >
             <div className="flex items-center justify-between">
               <h3 className="font-extrabold text-base text-[#123524] flex items-center gap-2">
                 <BellRing className="w-5 h-5 text-[#0E6B3C]" />

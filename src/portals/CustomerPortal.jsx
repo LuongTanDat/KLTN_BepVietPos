@@ -1079,6 +1079,17 @@ export default function CustomerPortal({
                         {tKey(lang, 'myOrders')}
                       </button>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowMemberMenu(false);
+                        onOpenLogin && onOpenLogin();
+                      }}
+                      className="bv-btn-primary w-full py-2 px-3 rounded-xl text-white text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <LogIn className="w-3.5 h-3.5 shrink-0" />
+                      <span>{lang === 'en' ? 'Sign in / Switch Account' : `${tKey(lang, 'login')} / Đổi tài khoản`}</span>
+                    </button>
                   </div>
                 </div>
               )}
@@ -1107,15 +1118,6 @@ export default function CustomerPortal({
                 </button>
               );
             })()}
-
-            {/* Login Modal Button */}
-            <button
-              onClick={onOpenLogin}
-              className="flex items-center gap-1 lg:gap-1.5 h-8 md:h-auto px-2 sm:px-2.5 lg:px-3.5 md:py-1.5 rounded-full bg-white/95 hover:bg-white text-[#094D2B] border border-white/60 text-[10.5px] sm:text-[11px] md:text-[11.5px] lg:text-xs font-extrabold whitespace-nowrap cursor-pointer shadow-[0_4px_14px_-2px_rgba(4,35,20,0.32)] hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
-            >
-              <LogIn className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-              <span>{tKey(lang, 'login')}</span>
-            </button>
           </div>
         </div>
       </header>

@@ -834,13 +834,22 @@ export default function CustomerPortal({
     <div className="min-h-[calc(100vh-36px)] bg-[#FBF8F3] text-[#1A2E22] flex flex-col">
       {/* Crisp Responsive Sticky Header — Translucent Emerald Glassmorphism with Drop Shadow */}
       <header className="sticky top-[36px] z-30 bg-gradient-to-r from-[#095931]/78 via-[#107B45]/74 to-[#0B6237]/78 backdrop-blur-xl backdrop-saturate-150 border-t border-emerald-300/20 border-b border-emerald-200/35 shadow-[0_12px_32px_-6px_rgba(6,52,28,0.42),0_4px_14px_-2px_rgba(16,122,69,0.28)]">
-        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-4 lg:px-5 h-15 lg:h-16 flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-3">
-          <div className="flex items-center shrink-0">
+        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-4 lg:px-5 h-12 md:h-15 lg:h-16 flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-3">
+          <div className="flex items-center shrink-0 min-w-0">
             <button
-              onClick={() => setNavTab('home')}
-              className="px-1 py-1 rounded-xl hover:opacity-95 hover:-translate-y-0.5 active:scale-97 transition-all duration-200 cursor-pointer shrink-0 focus:outline-none"
+              onClick={() => {
+                setNavTab('home');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+              }}
+              className="flex items-center gap-1.5 px-0.5 py-1 rounded-xl hover:opacity-95 hover:-translate-y-0.5 active:scale-97 transition-all duration-200 cursor-pointer shrink-0 focus:outline-none"
             >
-              <span className="min-[880px]:hidden"><BrandLogo light size="sm" compact /></span>
+              <span className="md:hidden inline-flex items-center gap-1.5">
+                <BrandLogo light size="xs" compact />
+                <span className="text-[13.5px] font-extrabold text-white tracking-tight whitespace-nowrap">
+                  {storeInfo.brandName}
+                </span>
+              </span>
+              <span className="hidden md:inline min-[880px]:hidden"><BrandLogo light size="sm" compact /></span>
               <span className="hidden min-[880px]:inline"><BrandLogo light size="xs" /></span>
             </button>
           </div>
@@ -885,7 +894,7 @@ export default function CustomerPortal({
               <button
                 type="button"
                 onClick={() => setShowMemberMenu((v) => !v)}
-                className={`flex items-center gap-1 sm:gap-1.5 rounded-full px-2 sm:px-2.5 xl:px-3 py-1.5 text-[11.5px] lg:text-xs font-semibold transition-all cursor-pointer border backdrop-blur-md shadow-[0_3px_10px_-3px_rgba(4,35,20,0.28)] ${
+                className={`flex items-center gap-1 sm:gap-1.5 h-8 md:h-auto rounded-full px-2 sm:px-2.5 xl:px-3 md:py-1.5 text-[11px] sm:text-[11.5px] lg:text-xs font-semibold transition-all cursor-pointer border backdrop-blur-md shadow-[0_3px_10px_-3px_rgba(4,35,20,0.28)] ${
                   showMemberMenu
                     ? 'bg-white/26 border-amber-300/70 text-white'
                     : 'bg-white/15 hover:bg-white/24 border-white/28 text-white'
@@ -899,11 +908,14 @@ export default function CustomerPortal({
                       <span className="hidden xl:inline"> • {formatNumber(availablePoints)} điểm</span>
                     </>
                   ) : (
-                    tKey(lang, 'guestLabel')
+                    <>
+                      <span className="sm:hidden">{lang === 'en' ? 'Guest' : 'Khách'}</span>
+                      <span className="hidden sm:inline">{tKey(lang, 'guestLabel')}</span>
+                    </>
                   )}
                 </span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 text-emerald-100 transition-transform duration-200 ${
+                  className={`w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-100 transition-transform duration-200 ${
                     showMemberMenu ? 'rotate-180' : ''
                   }`}
                 />
@@ -1082,11 +1094,11 @@ export default function CustomerPortal({
                   onClick={() => setCartDrawerOpen(true)}
                   aria-label={`${tKey(lang, 'cart')} (${cartCount})`}
                   title={`${tKey(lang, 'cart')} (${cartCount})`}
-                  className="inline-flex items-center justify-center min-w-[36px] h-9 px-2 rounded-full bg-amber-50/92 hover:bg-white border border-amber-200/80 hover:border-amber-300 text-[#0B5B33] transition-all active:scale-95 cursor-pointer shadow-[0_4px_12px_-3px_rgba(4,35,20,0.3)]"
+                  className="inline-flex items-center justify-center min-w-[34px] h-8 md:min-w-[36px] md:h-9 px-2 rounded-full bg-amber-50/92 hover:bg-white border border-amber-200/80 hover:border-amber-300 text-[#0B5B33] transition-all active:scale-95 cursor-pointer shadow-[0_4px_12px_-3px_rgba(4,35,20,0.3)]"
                 >
-                  <ShoppingCart className="w-[15px] h-[15px] shrink-0" />
+                  <ShoppingCart className="w-3.5 h-3.5 md:w-[15px] md:h-[15px] shrink-0" />
                   <sup
-                    className={`ml-[1.5px] -top-[0.55em] text-[11px] font-extrabold leading-none tracking-tight tabular-nums ${
+                    className={`ml-[1.5px] -top-[0.55em] text-[10.5px] md:text-[11px] font-extrabold leading-none tracking-tight tabular-nums ${
                       cartCount > 0 ? 'text-[#DC2626]' : 'text-[#64748B]'
                     }`}
                   >
@@ -1099,51 +1111,13 @@ export default function CustomerPortal({
             {/* Login Modal Button */}
             <button
               onClick={onOpenLogin}
-              className="flex items-center gap-1 lg:gap-1.5 px-2.5 lg:px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-white text-[#094D2B] border border-white/60 text-[11.5px] lg:text-xs font-extrabold whitespace-nowrap cursor-pointer shadow-[0_4px_14px_-2px_rgba(4,35,20,0.32)] hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
+              className="flex items-center gap-1 lg:gap-1.5 h-8 md:h-auto px-2.5 lg:px-3.5 md:py-1.5 rounded-full bg-white/95 hover:bg-white text-[#094D2B] border border-white/60 text-[11px] md:text-[11.5px] lg:text-xs font-extrabold whitespace-nowrap cursor-pointer shadow-[0_4px_14px_-2px_rgba(4,35,20,0.32)] hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
             >
               <LogIn className="w-3.5 h-3.5 shrink-0" />
               <span>{tKey(lang, 'login')}</span>
             </button>
           </div>
         </div>
-
-        {/* Mobile 5-Column Full-Visible Nav Strip (< 768px only, zero right-edge clipping) */}
-        <nav className="md:hidden border-t border-white/15 px-1 sm:px-2.5 py-1 sm:py-1.5 grid grid-cols-5 sm:flex sm:items-center sm:justify-center gap-0.5 sm:gap-1 bg-[#074224]/30">
-          {[
-            { id: 'home', label: tKey(lang, 'home'), icon: Home },
-            { id: 'about', label: tKey(lang, 'about'), icon: Info },
-            { id: 'menu', label: tKey(lang, 'menu'), icon: UtensilsCrossed },
-            { id: 'promos', label: tKey(lang, 'promotions'), icon: Gift },
-            { id: 'orders', label: tKey(lang, 'myOrders'), icon: Receipt },
-          ].map((t) => {
-            const Icon = t.icon;
-            const active = navTab === t.id;
-            return (
-              <button
-                key={t.id}
-                onClick={() => {
-                  setNavTab(t.id);
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                }}
-                className={`group relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-0.5 sm:px-3 py-1 sm:py-1.5 rounded-xl sm:rounded-full text-[10px] sm:text-xs leading-tight font-extrabold whitespace-nowrap transition-all duration-200 cursor-pointer hover:bg-white/12 ${
-                  active
-                    ? 'text-[#FDE68A]'
-                    : 'text-white/90 hover:text-[#FEF08A]'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                <span className="truncate max-w-full">{t.label}</span>
-                <span
-                  className={`pointer-events-none absolute left-1.5 right-1.5 sm:left-2.5 sm:right-2.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#FDE68A] via-[#FCD34D] to-[#F59E0B] transition-all duration-300 origin-center ${
-                    active
-                      ? 'scale-x-100 opacity-100'
-                      : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-90'
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </nav>
       </header>
 
       {/* FULL-BLEED EDGE-TO-EDGE HERO BANNER (Full-Width Heritage Gradient + Centered max-w-[1360px] Content) */}
@@ -2519,7 +2493,7 @@ export default function CustomerPortal({
               )}
 
               {/* MENU SECTION */}
-              <section id="bepviet-menu-section" className="space-y-3.5 pt-1 scroll-mt-36 md:scroll-mt-24">
+              <section id="bepviet-menu-section" className="space-y-3.5 pt-1 scroll-mt-24">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <h2 className="text-lg font-extrabold text-[#123524] flex items-center gap-1.5 mr-1">
@@ -2718,9 +2692,49 @@ export default function CustomerPortal({
         </div>
       </main>
 
-      {/* FLOATING QUICK CART BAR (Desktop/tablet only; mobile uses sticky header cart button so nothing gets covered) */}
+      {/* NATIVE MOBILE BOTTOM TAB BAR (< 768px — frees top header height & keeps navigation thumb-friendly) */}
+      <nav
+        aria-label="Mobile navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-lg border-t border-emerald-200/80 shadow-[0_-8px_24px_-8px_rgba(6,52,28,0.18)] px-1 pt-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] grid grid-cols-5 gap-0.5"
+      >
+        {[
+          { id: 'home', label: tKey(lang, 'home'), icon: Home },
+          { id: 'about', label: tKey(lang, 'about'), icon: Info },
+          { id: 'menu', label: tKey(lang, 'menu'), icon: UtensilsCrossed },
+          { id: 'promos', label: tKey(lang, 'promotions'), icon: Gift },
+          { id: 'orders', label: tKey(lang, 'myOrders'), icon: Receipt },
+        ].map((t) => {
+          const Icon = t.icon;
+          const active = navTab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => {
+                setNavTab(t.id);
+                window.scrollTo({ top: 0, behavior: 'instant' });
+              }}
+              className={`relative flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl text-[10px] leading-tight whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 ${
+                active
+                  ? 'bg-emerald-50/95 text-[#0B5B33] font-extrabold'
+                  : 'text-[#526B5E] hover:text-[#0B5B33] font-semibold'
+              }`}
+            >
+              <span
+                className={`pointer-events-none absolute top-0 left-3 right-3 h-[2.5px] rounded-b-full bg-[#0E6B3C] transition-all duration-200 ${
+                  active ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                }`}
+              />
+              <Icon className={`w-4 h-4 shrink-0 ${active ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
+              <span className="truncate max-w-full">{t.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* FLOATING QUICK CART BAR (Desktop only; mobile/tablet uses sticky header cart button + bottom tab bar) */}
       {cart.length > 0 && !cartDrawerOpen && (
-        <div className="hidden sm:block fixed bottom-5 right-5 z-40">
+        <div className="hidden md:block fixed bottom-5 right-5 z-40">
           <button
             type="button"
             onClick={() => setCartDrawerOpen(true)}
@@ -3019,7 +3033,7 @@ export default function CustomerPortal({
         <div className="pointer-events-none absolute -top-24 -left-16 w-72 h-72 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl" />
 
-        <div className="relative max-w-[1360px] mx-auto px-5 lg:px-6 pt-10 pb-20 sm:pb-10">
+        <div className="relative max-w-[1360px] mx-auto px-5 lg:px-6 pt-10 pb-20 md:pb-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
             {/* Column 1: Brand Identity & Story */}
             <div className="lg:col-span-4 space-y-3.5">

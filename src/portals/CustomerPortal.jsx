@@ -154,11 +154,7 @@ export default function CustomerPortal({
 
   const [channel, setChannel] = useState('Tại quán');
   const [tableId, setTableId] = useState('B02');
-  const [cart, setCart] = useState([
-    { menu_item_id: 'MC01', qty: 1, item_note: '' },
-    { menu_item_id: 'MC04', qty: 1, item_note: '' },
-    { menu_item_id: 'MP01', qty: 1, item_note: '' },
-  ]);
+  const [cart, setCart] = useState([]);
   const [orderNote, setOrderNote] = useState('');
   const [selectedVoucher, setSelectedVoucher] = useState('');
   const [usePointsToggle, setUsePointsToggle] = useState(false);
@@ -1095,7 +1091,7 @@ export default function CustomerPortal({
               )}
             </div>
 
-            {/* Compact Cart Icon Button with Clean Red Superscript Count Only (No Circle/Border) */}
+            {/* Round Cart Button with Top-Right Red Notification Badge (hidden when empty) */}
             {(() => {
               const cartCount = cart.reduce((s, i) => s + i.qty, 0);
               const cartBadgeText = cartCount > 99 ? '99+' : String(cartCount);
@@ -1105,16 +1101,14 @@ export default function CustomerPortal({
                   onClick={() => setCartDrawerOpen(true)}
                   aria-label={`${tKey(lang, 'cart')} (${cartCount})`}
                   title={`${tKey(lang, 'cart')} (${cartCount})`}
-                  className="inline-flex items-center justify-center min-w-[34px] h-8 md:min-w-[36px] md:h-9 px-2 rounded-full bg-amber-50/92 hover:bg-white border border-amber-200/80 hover:border-amber-300 text-[#0B5B33] transition-all active:scale-95 cursor-pointer shadow-[0_4px_12px_-3px_rgba(4,35,20,0.3)]"
+                  className="relative inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full bg-amber-50/95 hover:bg-white border border-amber-200/80 hover:border-amber-300 text-[#0B5B33] transition-all active:scale-95 cursor-pointer shadow-[0_4px_12px_-3px_rgba(4,35,20,0.3)] shrink-0"
                 >
-                  <ShoppingCart className="w-3.5 h-3.5 md:w-[15px] md:h-[15px] shrink-0" />
-                  <sup
-                    className={`ml-[1.5px] -top-[0.55em] text-[10.5px] md:text-[11px] font-extrabold leading-none tracking-tight tabular-nums ${
-                      cartCount > 0 ? 'text-[#DC2626]' : 'text-[#64748B]'
-                    }`}
-                  >
-                    {cartBadgeText}
-                  </sup>
+                  <ShoppingCart className="w-4 h-4 md:w-[17px] md:h-[17px] shrink-0" />
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none flex items-center justify-center tabular-nums ring-2 ring-[#0E6439] shadow-xs">
+                      {cartBadgeText}
+                    </span>
+                  )}
                 </button>
               );
             })()}
@@ -2742,14 +2736,14 @@ export default function CustomerPortal({
             onClick={() => setCartDrawerOpen(true)}
             className="bv-scale-in bv-btn-primary px-4.5 py-3 rounded-full text-white flex items-center gap-3 shadow-[0_14px_34px_-6px_rgba(9,77,43,0.58)] border border-emerald-400/35 cursor-pointer"
           >
-            <div className="relative flex items-center justify-center min-w-[36px] h-8 px-2 rounded-full bg-gradient-to-br from-[#FEF3C7] to-[#FDE68A] border-[1.5px] border-[#F59E0B] shadow-xs">
+            <div className="relative flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-[#FEF3C7] to-[#FDE68A] border-[1.5px] border-[#F59E0B] shadow-xs shrink-0">
               <ShoppingCart className="w-4 h-4 text-[#094D2B] shrink-0" />
-              <sup className="ml-[1.5px] -top-[0.5em] text-[10.5px] font-extrabold leading-none text-[#DC2626] tabular-nums">
+              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold leading-none flex items-center justify-center tabular-nums ring-2 ring-[#0B5B33] shadow-xs">
                 {(() => {
                   const n = cart.reduce((s, i) => s + i.qty, 0);
                   return n > 99 ? '99+' : n;
                 })()}
-              </sup>
+              </span>
             </div>
             <div className="text-left leading-tight">
               <div className="text-[11px] text-emerald-100/95 font-semibold">
